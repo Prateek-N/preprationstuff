@@ -5,14 +5,24 @@ import 'nextra-theme-docs/style.css'
 import './globals.css'
 import { SiteNavbar } from '../components/SiteNavbar'
 import { SiteFooter } from '../components/SiteFooter'
+import { ThemeToggle } from '../components/ThemeToggle'
 
 export const metadata = {
   title: 'PrepSuite — Interview Preparation Portal',
-  description: 'Premium candidate interview preparation guides, powered by agents-maker.'
+  description: 'Structured candidate interview preparation guides, powered by agents-maker.'
 }
 
-const navbar = <Navbar logo={<SiteNavbar />} />
-const footer = <Footer><SiteFooter /></Footer>
+const navbar = (
+  <Navbar logo={<SiteNavbar />}>
+    <ThemeToggle />
+  </Navbar>
+)
+
+const footer = (
+  <Footer className="ps-nextra-footer">
+    <SiteFooter />
+  </Footer>
+)
 
 export default async function RootLayout({ children }) {
   return (
@@ -21,7 +31,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </Head>
@@ -31,6 +41,12 @@ export default async function RootLayout({ children }) {
           pageMap={await getPageMap()}
           docsRepositoryBase="https://github.com/Prateek-N/preprationstuff/tree/main"
           footer={footer}
+          darkMode={true}
+          nextThemes={{
+            attribute: 'class',
+            defaultTheme: 'dark',
+            disableTransitionOnChange: false
+          }}
           sidebar={{ autoCollapse: true, toggleButton: true }}
           toc={{ backToTop: true }}
         >
