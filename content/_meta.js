@@ -1,5 +1,6 @@
 export default {
   index: 'Docs Home',
+  'keerthi-musunuru-nsg-prep': 'Keerthi Musunuru NSG BusOps LDP Prep',
   'mohammed-ibrahim-amazon-dc-prep': 'Mohammed Ibrahim Amazon Data Center Construction PM Prep',
   'fikerete-schwab-dba-prep': 'Fikerete Semma Charles Schwab DBA Prep',
   'venkata-fde-health-prep': 'Venkata Sai Varun Munagavalasa Forward Deployed Engineer Prep',

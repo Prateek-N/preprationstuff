@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noor Staffing Group — Business Operations Analyst LDP Prep Suite · Keerthi Musunuru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #06090f;
+      --bg-surface: #0c1220;
+      --bg-card: #121a2d;
+      --bg-card-hover: #18233d;
+      --border: #203052;
+      --border-accent: #4f8ef7;
+      --text-main: #f8fafc;
+      --text-muted: #9aa8c4;
+      --text-dim: #687696;
+      --nsg-blue: #4f8ef7;
+      --nsg-indigo: #7c6af5;
+      --nsg-teal: #2dd4bf;
+      --nsg-emerald: #10b981;
+      --nsg-amber: #f59e0b;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* LOCK SCREEN */
+    #lockScreen {
+      position: fixed; inset: 0;
+      background: radial-gradient(circle at top right, #172347 0%, #070b14 55%, #03050a 100%);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 99999; padding: 1.5rem;
+    }
+    .lock-box {
+      background: rgba(12, 18, 32, 0.96);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(79, 142, 247, 0.4);
+      border-radius: 22px;
+      padding: 2.75rem 2.5rem;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.9), 0 0 55px rgba(79, 142, 247, 0.18);
+    }
+    .lock-logo-mark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      margin-bottom: 1.25rem; font-size: 2.2rem; font-weight: 900; letter-spacing: -0.04em;
+    }
+    .lock-txt-1 { color: #ffffff; }
+    .lock-txt-2 {
+      background: linear-gradient(135deg, #4f8ef7, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lock-badge-pill {
+      background: linear-gradient(135deg, rgba(79, 142, 247, 0.2), rgba(124, 106, 245, 0.2));
+      border: 1px solid rgba(79, 142, 247, 0.45);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; color: #93c5fd;
+      font-family: var(--font-mono); margin-left: 6px; font-weight: 700;
+    }
+    .lock-box h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .lock-box p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.75rem; }
+    .input-group { position: relative; margin-bottom: 1.25rem; }
+    .input-group input {
+      width: 100%;
+      background: rgba(6, 9, 15, 0.92);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.05rem;
+      outline: none;
+      transition: all 0.2s;
+      text-align: center;
+      letter-spacing: 0.12em;
+    }
+    .input-group input:focus {
+      border-color: var(--nsg-blue);
+      box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.25);
+    }
+    .unlock-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #4f8ef7, #7c6af5);
+      color: #ffffff;
+      border: none;
+      padding: 0.95rem;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .unlock-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(79, 142, 247, 0.5);
+    }
+    .lock-error { color: #f87171; font-size: 0.85rem; margin-top: 0.85rem; display: none; font-weight: 500; }
+
+    /* APP LAYOUT */
+    #appContent { display: none; opacity: 0; transition: opacity 0.4s ease; }
+    .top-progress-wrap {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.06); z-index: 1001;
+    }
+    #topProgress {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--nsg-blue), var(--nsg-indigo), var(--nsg-teal));
+      transition: width 0.3s ease;
+    }
+    .app-header {
+      background: rgba(12, 18, 32, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 3px; z-index: 1000;
+      padding: 1rem 1.5rem;
+    }
+    .header-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--nsg-blue), var(--nsg-indigo));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; color: #fff;
+      box-shadow: 0 4px 14px rgba(79,142,247,0.35);
+    }
+    .brand-title { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .header-right {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .pill-stat {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--nsg-teal);
+      font-size: 0.78rem; font-weight: 700;
+      padding: 0.35rem 0.8rem; border-radius: 99px;
+      font-family: var(--font-mono);
+    }
+    .lock-now-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.38rem 0.8rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lock-now-btn:hover { color: #fff; border-color: var(--nsg-blue); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, rgba(20, 31, 61, 0.92), rgba(12, 18, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(124, 106, 245, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.3rem 0.85rem; border-radius: 99px;
+      background: rgba(79, 142, 247, 0.12); border: 1px solid rgba(79, 142, 247, 0.35);
+      color: #93c5fd; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.45rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; margin-bottom: 0.75rem; }
+    .hero p { color: var(--text-muted); max-width: 820px; font-size: 0.96rem; margin-bottom: 1.25rem; }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; margin-top: 1.25rem;
+    }
+    .metric-card {
+      background: rgba(6, 9, 15, 0.55); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.9rem 1rem;
+    }
+    .metric-val { font-size: 1.25rem; font-weight: 800; color: var(--nsg-teal); font-family: var(--font-mono); }
+    .metric-lbl { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* COLLAPSIBLE BRIEFING PANELS */
+    .brief-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.75rem;
+    }
+    details.panel {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    details.panel summary {
+      padding: 1rem 1.35rem; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+      color: var(--text-main);
+    }
+    details.panel summary::-webkit-details-marker { display: none; }
+    details.panel summary::after { content: "▾"; color: var(--nsg-blue); font-size: 1rem; transition: transform 0.2s; }
+    details.panel[open] summary::after { transform: rotate(180deg); }
+    .panel-body { padding: 0 1.35rem 1.25rem; border-top: 1px solid var(--border); overflow-x: auto; }
+    table.ref-table { width: 100%; border-collapse: collapse; margin-top: 0.9rem; font-size: 0.86rem; }
+    table.ref-table th {
+      text-align: left; padding: 0.65rem 0.8rem; background: rgba(79,142,247,0.08);
+      color: #bfdbfe; border-bottom: 1px solid var(--border); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    table.ref-table td {
+      padding: 0.7rem 0.8rem; border-bottom: 1px solid rgba(32,48,82,0.55); color: #cbd5e1; vertical-align: top;
+    }
+    table.ref-table tr:last-child td { border-bottom: none; }
+    table.ref-table code {
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--nsg-teal);
+      background: rgba(45,212,191,0.09); padding: 0.12rem 0.4rem; border-radius: 4px;
+    }
+
+    /* CONTROLS */
+    .controls {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.1rem 1.25rem; margin-bottom: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .search-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    #globalSearch {
+      flex: 1; min-width: 240px;
+      background: var(--bg-base); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.72rem 1rem; color: #fff; font-size: 0.92rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    #globalSearch:focus { border-color: var(--nsg-blue); }
+    .reset-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 0 1rem; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .reset-btn:hover { color: #fff; border-color: var(--nsg-blue); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-pill {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 0.4rem 0.85rem; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .filter-pill:hover { color: #fff; border-color: var(--nsg-blue); }
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(79,142,247,0.22), rgba(124,106,245,0.22));
+      border-color: var(--nsg-blue); color: #e0ecff;
+    }
+
+    /* Q CARDS */
+    .q-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.45rem 1.6rem;
+      transition: all 0.2s ease;
+    }
+    .q-card:hover { border-color: rgba(79, 142, 247, 0.5); background: var(--bg-card-hover); }
+    .q-card.completed { border-color: rgba(16, 185, 129, 0.45); opacity: 0.88; }
+    .q-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      flex-wrap: wrap; margin-bottom: 0.75rem;
+    }
+    .q-badges { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .q-num {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      color: #fff; background: linear-gradient(135deg, var(--nsg-blue), var(--nsg-indigo));
+      padding: 0.22rem 0.6rem; border-radius: 6px;
+    }
+    .q-cat {
+      font-size: 0.72rem; font-weight: 700; color: var(--nsg-teal);
+      background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.25);
+      padding: 0.2rem 0.6rem; border-radius: 6px;
+    }
+    .q-words {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim);
+    }
+    .q-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .copy-btn {
+      background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.3);
+      color: #93c5fd; padding: 0.28rem 0.65rem; border-radius: 7px;
+      font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(79,142,247,0.24); color: #fff; }
+    .check-label {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.76rem; color: var(--text-muted); cursor: pointer; user-select: none;
+    }
+    .q-checkbox { accent-color: var(--nsg-emerald); width: 15px; height: 15px; cursor: pointer; }
+    .q-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; color: #f8fafc; }
+    .q-prompt {
+      font-style: italic; color: #cbd5e1; font-size: 0.93rem;
+      background: rgba(6, 9, 15, 0.45); border-left: 3px solid var(--nsg-indigo);
+      padding: 0.7rem 0.95rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem;
+    }
+    .q-answer { color: #d5deef; font-size: 0.935rem; line-height: 1.75; }
+    .q-answer p { margin-bottom: 0.85rem; }
+    .q-answer p:last-child { margin-bottom: 0; }
+    .q-answer ul, .q-answer ol { margin: 0.4rem 0 0.9rem 1.4rem; }
+    .q-answer li { margin-bottom: 0.35rem; }
+    .q-answer strong { color: #ffffff; font-weight: 700; }
+    .q-answer code {
+      font-family: var(--font-mono); font-size: 0.83rem; color: var(--nsg-teal);
+      background: rgba(45,212,191,0.1); padding: 0.1rem 0.35rem; border-radius: 4px;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; display: none;
+      background: #0f291e; border: 1px solid rgba(16,185,129,0.5); color: #6ee7b7;
+      padding: 0.7rem 1.1rem; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 2000;
+    }
+    .footer {
+      text-align: center; color: var(--text-dim); font-size: 0.8rem;
+      margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+  </style>
+</head>
+<body>
+  <!-- PASSCODE LOCK -->
+  <div id="lockScreen">
+    <div class="lock-box" id="lockBox">
+      <div class="lock-logo-mark">
+        <span class="lock-txt-1">NSG</span>
+        <span class="lock-txt-2">LDP</span>
+        <span class="lock-badge-pill">PREP</span>
+      </div>
+      <h2>Protected Interview Prep Suite</h2>
+      <p>Tailored exclusively for <strong>Keerthi Musunuru</strong><br>Business Operations Analyst — Leadership Development Program · Noor Staffing Group</p>
+      <form onsubmit="unlockApp(event)">
+        <div class="input-group">
+          <input type="password" id="passInput" placeholder="Enter passcode" autocomplete="off" autofocus>
+        </div>
+        <button type="submit" class="unlock-btn">Unlock Preparation Guide</button>
+        <div class="lock-error" id="lockError">Incorrect passcode. Please try again.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appContent">
+    <div class="top-progress-wrap"><div id="topProgress"></div></div>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">KM</div>
+          <div>
+            <div class="brand-title">Keerthi Musunuru · NSG BusOps LDP</div>
+            <div class="brand-sub">Noor Staffing Group · NYC Onsite HQ · PrepSuite</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="pill-stat" id="readCounter">0 / 20 Reviewed</span>
+          <button class="lock-now-btn" onclick="lockApp()">Lock Guide</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-tag">Noor Staffing Group · Business Operations Analyst LDP</div>
+        <h1>M&amp;A, Finance, Controls &amp; Operations<br>Interview Defense Dossier</h1>
+        <p>20 first-person interview answers (6,550+ words total) mapped directly from <strong>Keerthi Musunuru's</strong> verified experience at <strong>JPMorgan Chase &amp; Co.</strong>, <strong>KPMG India</strong>, and <strong>UConn School of Business</strong> to every pillar of NSG's Business Operations Analyst Leadership Development Program.</p>
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-val">3 Days → 4 Hrs</div><div class="metric-lbl">Reconciliation across 8 source systems (JPMC)</div></div>
+          <div class="metric-card"><div class="metric-val">240 Hrs / Qtr</div><div class="metric-lbl">Saved via Python/VBA automation (KPMG)</div></div>
+          <div class="metric-card"><div class="metric-val">85 → 14 / Qtr</div><div class="metric-lbl">Data discrepancies cut via quality rules (JPMC)</div></div>
+          <div class="metric-card"><div class="metric-val">14 → 2 / 1,000</div><div class="metric-lbl">Transaction error rate reduction (KPMG)</div></div>
+          <div class="metric-card"><div class="metric-val">0.94 ROC-AUC</div><div class="metric-lbl">Fraud model, 3× fewer false positives (UConn)</div></div>
+        </div>
+      </section>
+
+      <section class="brief-grid">
+        <details class="panel">
+          <summary>JD-to-Resume Alignment Matrix (All 6 NSG Pillars)</summary>
+          <div class="panel-body">
+            <table class="ref-table">
+              <thead><tr><th>NSG JD Pillar</th><th>Core Expectations</th><th>Keerthi's Verified Evidence</th></tr></thead>
+              <tbody>
+                <tr><td><strong>M&amp;A Due Diligence &amp; Integration</strong></td><td>Evaluate targets, analyze financial/operational risks, post-close integration</td><td>Reconciled <strong>8 source systems</strong> (3 days → 4 hrs, JPMC); <strong>60+ BPMN processes</strong> supporting SAP ERP migration (KPMG); 85 → 14 discrepancies/qtr</td></tr>
+                <tr><td><strong>Finance &amp; Accounting</strong></td><td>Financial modeling, budgeting, P&amp;L analysis, daily accounting ops</td><td>Financial &amp; ops analysis across <strong>8 client engagements</strong> (KPMG); commercial lending KPIs for <strong>3 business units</strong> (JPMC); SQL, Python, Excel</td></tr>
+                <tr><td><strong>AR, AP &amp; Working Capital</strong></td><td>Working capital, cash flow, billing processes, vendor payments</td><td>Python/VBA automation saving <strong>240 hrs/qtr</strong> &amp; cutting errors <strong>14 → 2 per 1,000 records</strong>; multi-system transactional tie-outs</td></tr>
+                <tr><td><strong>Audit &amp; Internal Controls</strong></td><td>Financial/operational audits, risk ID, process standardization</td><td>Regulatory compliance platform (<strong>60+ user stories, BRD/FRD</strong>); <strong>150+ UAT cases, 28 Jira defects</strong>; SOX; Fraud ML (0.94 ROC-AUC)</td></tr>
+                <tr><td><strong>Payroll Compliance &amp; Benefits</strong></td><td>Multi-state payroll laws, tax compliance, employee benefits admin</td><td>Regulatory compliance requirements + Fortune 500 insurance automation; repeatable reconciliation &amp; exception-audit framework</td></tr>
+                <tr><td><strong>Business Ops &amp; Leadership</strong></td><td>Data analysis, workflow eval, exec recommendations, LDP growth</td><td>Power BI (DAX) dashboards (<strong>30+ hrs/mo saved</strong>); <strong>30+ workshops</strong> (approved in 2 cycles); UConn MS BAPM; DataCamp Power BI &amp; SQL certs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>High-Yield Financial &amp; Operations Formulas Cheat Sheet</summary>
+          <div class="panel-body">
+            <table class="ref-table">
+              <thead><tr><th>Metric</th><th>Formula</th><th>Why It Matters at NSG</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Cash Conversion Cycle (CCC)</strong></td><td><code>DSO + DIO − DPO</code> (<code>DIO ≈ 0</code> in staffing)</td><td>Cash trapped between weekly/biweekly payroll outflows and Net-30/60 client payments</td></tr>
+                <tr><td><strong>Days Sales Outstanding (DSO)</strong></td><td><code>(AR / Credit Sales) × Days</code></td><td>Surfaces AR aging, billing disputes, and cash-collection drag across branches</td></tr>
+                <tr><td><strong>Days Payable Outstanding (DPO)</strong></td><td><code>(AP / Vendor Spend) × Days</code></td><td>Measures vendor payment term discipline and working capital leverage</td></tr>
+                <tr><td><strong>Staffing Effective Gross Margin %</strong></td><td><code>(Bill Rev − Pay − Burden − WC/Benefits) / Bill Rev</code></td><td>Catches unbilled overtime, workers' comp spikes, and rate discounting</td></tr>
+                <tr><td><strong>Payroll Burden Rate %</strong></td><td><code>(FICA + FUTA + SUTA + WC + Benefits) / Gross Wages</code></td><td>Critical for contract pricing and normalizing P&amp;Ls during M&amp;A diligence</td></tr>
+                <tr><td><strong>2/10 Net 30 Annualized Return</strong></td><td><code>(2 / 98) × (365 / 20) ≈ 37.2%</code></td><td>Decides whether taking an early-payment vendor discount beats borrowing cost</td></tr>
+                <tr><td><strong>EBITDA Normalization</strong></td><td><code>Reported EBITDA + One-Time Add-Backs − Missing Costs</code></td><td>Separates sustainable run-rate earnings from owner/one-time noise in M&amp;A</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="controls">
+        <div class="search-row">
+          <input type="text" id="globalSearch" placeholder="Search questions, metrics, tools (e.g. DSO, M&A, BPMN, payroll, 85 to 14, Power BI)..." oninput="handleSearch()">
+          <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </div>
+        <div class="filter-pills" id="categoryPills"></div>
+      </section>
+
+      <section class="q-list" id="qList"></section>
+
+      <footer class="footer">
+        PrepSuite · Noor Staffing Group Business Operations Analyst (LDP) Preparation Guide · Keerthi Musunuru
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast">✓ Answer copied to clipboard!</div>
+
+  <script>
+    const PASSCODE = "Keerthi";
+    const AUTH_KEY = "km_nsg_auth";
+    const PROG_KEY = "km_nsg_progress";
+    const itemsData = [{"num": 1, "category": "M&A Due Diligence & Integration", "title": "Financial & Operational M&A Due Diligence Framework", "question": "Noor Staffing Group actively acquires companies in workforce solutions and moving & storage. How would you approach financial and operational due diligence on a potential acquisition target?", "words": 355, "answer": "When evaluating an acquisition target for **Noor Staffing Group (NSG)**—whether a regional staffing agency or a moving and storage operator—I approach **M&A due diligence** as a structured effort to verify the **Quality of Earnings (QoE)**, surface hidden operational risks, and test whether the target's numbers actually hold up under integration pressure. I structure my review across three linked tracks: **financial integrity**, **operational health**, and **data/process readiness**.\n\nFirst, on the **financial track**, I use **SQL**, **Python (Pandas, NumPy)**, and **Excel** to reconcile the target's trial balance, **general ledger**, **bank statements**, and **P&L** against underlying transactional records rather than relying only on summarized management decks. In staffing, I check gross margin durability by client, bill-rate versus pay-rate spreads, temporary worker overtime leakage, and **customer concentration risk** (for example, whether more than 20–25% of revenue depends on a single enterprise client). In moving and storage, I examine fleet utilization, seasonal revenue swings, insurance/damage claims reserves, and recurring storage occupancy versus one-time move revenue. I also analyze **add-backs** and normalize EBITDA by separating true recurring operating performance from one-time owner expenses or delayed maintenance.\n\nSecond, on the **operational track**, I audit core workflows using the same **BPMN** lens I built at **KPMG India**, where I documented **60+ end-to-end business processes** across client engagements. I check how leads convert to contracts, how timecards or move orders turn into invoices, where manual spreadsheet handoffs exist, and whether **multi-state payroll**, licensing, or **DOT/insurance compliance** carry latent liabilities.\n\nThird, on **data and system readiness**, I map the target's source systems—ERP, ATS/CRM, payroll engine, billing ledger—and quantify reconciliation friction up front. At **JPMorgan Chase**, I reconciled transactional data across **8 source systems** using optimized **SQL** and **Python**, cutting monthly close reconciliation from **3 days to 4 hours**, and tightened data quality rules to slash discrepancies from **85 to 14 per quarter**. Bringing that exact rigor to NSG's diligence process ensures leadership walks into every closing table with verified numbers, clear risk pricing, and a concrete picture of post-close integration effort."}, {"num": 2, "category": "M&A Due Diligence & Integration", "title": "Post-Merger Integration (PMI) & Multi-System Data Consolidation", "question": "After NSG closes an acquisition, how would you integrate the acquired company's data, reporting, and operational processes into NSG's portfolio without disrupting daily revenue?", "words": 359, "answer": "The biggest reason acquisitions destroy value is not the purchase price—it is messy **Post-Merger Integration (PMI)** where customers get mis-billed, employees get paid late, and leadership loses financial visibility for months. My approach is a disciplined **phased integration playbook** focused on **zero Day-1 disruption**, standardized reporting first, and full system consolidation second.\n\nBefore close and during **Day 1 to Day 30 (Stabilization)**, I focus on **operational continuity and baseline visibility**. I run structured **requirements elicitation workshops** with the acquired company's finance, payroll, operations, and IT leads—mirroring the **30+ stakeholder workshops** I co-led at **KPMG India** where we produced **BRD/FRD specifications** approved within **2 review cycles**. The immediate goal is documenting **as-is vs. to-be workflows** in **BPMN** using **Visio** or **Lucidchart**, identifying critical control points in billing, payroll, and cash collection, and establishing a single **chart-of-accounts mapping** so NSG leadership can see consolidated weekly **cash flow** and **revenue** immediately.\n\nDuring **Day 31 to Day 60 (Data Integration & Reporting Harmonization)**, I avoid forcing a risky overnight ERP cutover. Instead, I build automated **ETL/ELT reconciliation pipelines** using **SQL**, **Python**, and **Azure Data Factory (ADF)** into a unified reporting layer (**SQL Server** / **Snowflake**) powering **Power BI (DAX)** executive scorecards. At **JPMorgan Chase**, I integrated transactional feeds from **8 disparate source systems**, shrinking monthly reconciliation from **3 days to 4 hours**, and built **Power BI dashboards** across **3 business units** that eliminated **30+ hours per month** of ad-hoc reporting. That same architecture lets NSG compare newly acquired staffing or moving branches side-by-side on consistent **gross margin**, **DSO**, **utilization**, and **overhead KPIs** while underlying systems still transition.\n\nDuring **Day 61 to Day 100+ (Full Cutover & UAT Governance)**, I execute formal **migration testing** before turning off legacy tools. Drawing on my **SAP ERP migration** support at **KPMG India** and my **150+ UAT test cases** and **28 tracked Jira defects** at **JPMorgan Chase**, I validate parallel payroll runs, invoice generation, and tax filings under strict **SDLC governance** before giving a go/no-go recommendation. That way NSG captures integration speed without putting cash flow, client trust, or worker paychecks at risk."}, {"num": 3, "category": "M&A Due Diligence & Integration", "title": "Synergy Identification, Tracking & 100-Day Value Realization", "question": "How do you identify, quantify, and track revenue and cost synergies after an acquisition so leadership knows whether the deal thesis is actually playing out?", "words": 331, "answer": "Every M&A deal starts with an investment thesis—usually a mix of **cost synergies** (eliminating duplicate vendors, consolidating back-office payroll/HR, automating manual work) and **revenue synergies** (cross-selling staffing services to commercial clients or leveraging moving & storage capacity across overlapping geographies). My job as a **Business Operations Analyst** is turning those high-level thesis bullets into an **auditable Synergy Tracker** tied directly to the **P&L** and **cash flow**.\n\nFirst, I establish a clean **pre-close baseline** for both NSG and the target. Without a locked baseline, teams inevitably argue over whether a cost savings was real or just seasonal volume change. I pull 12–24 months of historical **SQL** and **Excel** transactional data across **vendor spend**, **headcount**, **insurance**, **software licenses**, **facility leases**, and **billing rates**, segmenting fixed versus variable costs.\n\nSecond, I build a **bottom-up synergy register** in **Excel** and **Power BI** separating:\n- **Hard Cost Synergies** (high certainty, fast timeline): consolidating overlapping recruiting tools, unifying **insurance** and **workers' compensation** policies, eliminating duplicate accounting software, and automating repetitive manual workflows—similar to my **KPMG India** project where **Python and VBA automation** saved **240 hours per quarter** and cut transaction errors from **14 to 2 per 1,000 records**.\n- **Working Capital Synergies**: accelerating **AR billing cadence** and standardizing **AP vendor payment terms** to free trapped cash.\n- **Revenue Synergies** (higher execution risk, tracked separately): cross-selling workforce solutions to acquired commercial clients, improving fleet dispatch density, or raising bill rates on underpriced legacy contracts.\n\nThird, I assign **single-threaded owners**, **target realization dates**, **one-time costs to achieve**, and **risk ratings** (Green/Amber/Red) to each initiative. Each month, I run a **variance bridge** comparing *Deal Model Target* vs. *Actual P&L Impact* and surface **realized**, **in-flight**, and **at-risk** dollars to executive leadership. Because I am disciplined about separating **one-time integration costs** from **recurring run-rate savings**, senior principals at NSG get an honest, decision-ready view of true deal ROI—not optimistic slide-deck math."}, {"num": 4, "category": "M&A Due Diligence & Integration", "title": "Risk Assessment & Data-Quality Gatekeeping in M&A", "question": "What are the most common data and operational red flags you look for when analyzing an acquired company, and how do you quantify their risk for senior leadership?", "words": 335, "answer": "When analyzing an acquisition target or a newly acquired subsidiary, messy data is rarely just an IT annoyance—it is usually a symptom of deeper **financial**, **compliance**, or **control weaknesses**. In my experience across **banking (JPMorgan Chase)** and **advisory (KPMG India)**, I scan immediately for five high-impact red flags.\n\nThe first red flag is **unreconciled revenue and cash timing differences**—for example, when billed revenue in the invoicing tool does not tie cleanly to the **general ledger** or bank deposits. That signals premature revenue recognition, unapplied credits, or systemic billing errors. The second is **high manual adjustment volume**—frequent spreadsheet overrides, end-of-month journal entries without backup documentation, or duplicate vendor/client master records. At **JPMorgan Chase**, establishing formal **data quality rules** with data engineers cut our quarterly data discrepancies from **85 to 14**—a sharp reminder that unmanaged exceptions compound rapidly during scale.\n\nThe third red flag is **hidden payroll and classification exposure**, especially critical for a workforce solutions group like **NSG**. I check for inconsistent **W-2 versus 1099 classifications**, missing **multi-state tax registrations**, overtime miscalculations, or high workers' compensation claim ratios. The fourth is **concentration and churn vulnerability**—revenue heavily tied to a handful of accounts, unusually short contract terms, or rising customer credit memos indicating service quality decline. The fifth is **key-person dependency**, where critical billing, dispatch, or payroll knowledge lives inside one employee's personal Excel files instead of documented **SOPs**.\n\nTo quantify these risks for senior leadership, I score every finding inside a **Risk & Materiality Matrix** plotting **Likelihood** against **Dollar/Compliance Exposure** (separating immediate balance-sheet adjustments, escrow holdback candidates, and post-close remediation items). Where transaction volumes are large, I use **Python** and **scikit-learn** anomaly checks—building on my **UConn** **AI-Powered Financial Fraud Detection System** trained on **500K+ records** (**0.94 ROC-AUC**, **3x reduction in false positives**)—to scan entire populations rather than relying on small manual samples. That turns vague concerns into quantified dollars, protection clauses, and prioritized mitigation plans."}, {"num": 5, "category": "Finance, Accounting & P&L Analysis", "title": "Financial Modeling, Budgeting & Variance Analysis", "question": "How would you build an operating budget and monthly variance analysis process across a multi-entity portfolio like Noor Staffing Group?", "words": 310, "answer": "Building a reliable **budgeting and variance analysis** process for a multi-entity organization like **Noor Staffing Group** starts with recognizing that different business lines behave very differently. **Staffing and recruiting** are heavily driven by **billable hours**, **bill-rate/pay-rate spreads**, **fill rates**, and **payroll burden** (FICA, FUTA, SUTA, workers' comp). **Moving and storage** are driven by **job volume**, **truck/crew utilization**, **fuel and fleet maintenance**, **claims reserves**, and **recurring storage unit occupancy**. A strong operating model respects those unit drivers instead of applying flat percentage growth assumptions.\n\nI build the **budgeting framework** in three structured layers using **SQL**, **Excel**, and **Power BI**:\n1. **Driver-Based Revenue & Direct Cost Model:** Rather than hardcoding revenue totals, I tie projections to operational volume × pricing × seasonal curve, and separate **direct variable costs** (temporary labor, driver wages, packing materials, fuel) from **fixed overhead** (office leases, corporate SaaS, salaried staff).\n2. **Rolling Forecast & Scenario Analysis:** Because acquisition integrations and labor demand shift quickly, I include **Base, Upside, and Downside** toggles testing sensitivity to key variables like a **2% shift in gross margin**, a **10-day slip in DSO**, or **5% wage inflation**.\n3. **Monthly Actuals vs. Budget (BvA) Variance Bridge:** Each month after close, I extract reconciled **general ledger** actuals via **SQL** and decompose variances into **Price/Rate**, **Volume**, and **Mix/Timing** effects. That prevents leadership from wasting time blaming operations for a variance that was actually caused by timing or an acquisition stub period.\n\nDuring my time at **KPMG India**, I evaluated financial data and operational metrics across **8 client engagements** using **SQL** and **Excel**, turning raw variances into concise leadership recommendations. And at **JPMorgan Chase**, automating our multi-system reconciliation cut close data prep from **3 days to 4 hours**, which directly expands the window analysts have for genuine **variance commentary** and proactive corrective action instead of rushing spreadsheet cleanups before leadership review."}, {"num": 6, "category": "Finance, Accounting & P&L Analysis", "title": "P&L Analysis & Unit Economics in Staffing and Moving & Storage", "question": "Walk me through how you would analyze a P&L statement for a staffing branch versus a moving and storage location to spot margin leakage.", "words": 323, "answer": "Reading a **P&L statement** effectively means looking past top-line revenue growth and diagnosing **unit economics** line by line—specifically separating healthy, scalable profit from hidden **margin leakage**. For **NSG**, comparing a **staffing branch** against a **moving and storage location** highlights how tailored KPI decomposition drives real decisions.\n\nIn a **staffing branch**, **Gross Profit Margin** is the heartbeat of the P&L. I compute **Effective Gross Margin %** as *(Bill Revenue − Direct Pay − Statutory Payroll Burden − Workers' Comp − Benefits)* divided by *Bill Revenue*. Even when top-line revenue rises, margin quietly leaks through **unbilled overtime** (paying 1.5x without contractual overtime billing), **misclassified workers' comp codes** inflating insurance premiums, **discounting bill rates** to win low-margin volume, or high **recruiter/sales commission payouts** tied to revenue instead of gross profit. Below gross profit, I evaluate **SG&A efficiency**—specifically *Gross Profit per Internal FTE* and *Recruiting Cost per Placement*—to verify whether overhead is scaling proportionally with profitable bookings.\n\nIn a **moving and storage location**, I break the P&L into two distinct engines because **recurring storage** typically carries much higher margins than **labor-intensive moving jobs**. On the moving side, I track **crew labor % of revenue**, **fuel and vehicle maintenance per mile**, **third-party subcontractor spend**, and **damage/claims expense as a % of move revenue**. On the storage side, I track **occupancy rate**, **revenue per square foot**, and **delinquency write-offs**. When a location's EBITDA underperforms budget, slicing job-level profitability in **SQL** and **Power BI** quickly reveals whether the issue is under-quoting long-distance moves, idle trucks driving fixed lease drag, or poor billing capture on accessorial charges (stairs, packing supplies, wait time).\n\nBy pairing my **financial analytics** experience at **KPMG India (8 engagements)** and **commercial portfolio reporting** at **JPMorgan Chase (3 business units)** with automated **Power BI** drill-downs, I give branch leaders and NSG principals clear **margin-leakage levers** ranked by dollar impact and speed of fix."}, {"num": 7, "category": "Finance, Accounting & P&L Analysis", "title": "Executive KPI Dashboards & Self-Service Financial Reporting", "question": "Senior leaders at NSG need fast visibility across newly acquired entities. How do you design executive dashboards that leadership actually trusts and uses?", "words": 310, "answer": "The biggest failure mode of executive reporting is building flashy dashboards that nobody trusts—either because the numbers contradict Finance's close pack, or because leaders cannot tell *why* a metric moved. I design executive dashboards around three principles: **reconciled single source of truth**, **decision-first hierarchy**, and **actionable drill-through**.\n\nFirst, **trust begins in the data model**. At **JPMorgan Chase**, I designed and deployed **Power BI (DAX)** dashboards tracking commercial lending portfolio metrics across **3 business units**, cutting ad-hoc reporting requests by **30+ hours per month**. That adoption happened because every KPI traced directly to reconciled **SQL** source tables with documented business definitions, **automated data quality rules** (which cut quarterly discrepancies from **85 to 14**), and consistent refresh schedules. Before launching any dashboard for **NSG**, I lock metric definitions—like **Gross Margin %**, **DSO**, **DPO**, **Payroll Burden %**, and **Adjusted EBITDA**—in a shared governance dictionary agreed on by Finance and Operations.\n\nSecond, I use a **three-layer visual hierarchy**:\n- **Top Layer (Executive Pulse):** 5–6 headline KPI cards showing *Actual vs. Budget*, *Prior Period Variance*, and *Trend Sparkline* across the consolidated portfolio.\n- **Middle Layer (Portfolio Comparison):** Entity-by-entity matrices comparing staffing branches and moving/storage locations on margin, cash conversion, and headcount/fleet productivity—highlighting outliers instantly.\n- **Bottom Layer (Actionable Drill-Down):** Click-through detail down to client, vendor, region, or aging bucket so a principal can move from *\"Why did AR spike 12%?\"* to *\"Which three clients are past 60 days?\"* in two clicks without emailing an analyst.\n\nThird, I validate usability through **UAT** and tight feedback loops with executives before rollout—leveraging my **DataCamp Power BI (DAX)** and **SQL Associate** foundations alongside **Tableau** storytelling skills from my **UConn** analytics work. The result is self-service visibility that turns weekly leadership meetings from *debating whose spreadsheet is right* into *deciding where to deploy capital and operational focus*."}, {"num": 8, "category": "AR, AP & Working Capital", "title": "Working Capital & Cash Conversion Cycle in Staffing Operations", "question": "Why is working capital management especially critical in staffing and payroll services, and which metrics would you monitor weekly for NSG?", "words": 339, "answer": "In **staffing and workforce solutions**, working capital is literally the oxygen of the business because of a structural **timing mismatch**: you must pay temporary workers **every week or biweekly** (plus payroll taxes and insurance), while enterprise clients often take **Net-30, Net-45, or Net-60** days to pay their invoices. That means fast revenue growth can paradoxically *drain cash* if you are not actively managing your **Cash Conversion Cycle (CCC)**.\n\nThe formula is straightforward: **CCC = DSO + DIO − DPO** (for service businesses like staffing, **DIO** is effectively zero, so cash pressure lives in the spread between **Days Sales Outstanding (DSO)** and **Days Payable Outstanding (DPO)**—with direct payroll leaving cash almost immediately). Every **1-day reduction in DSO** releases significant operating cash that NSG can reinvest into growth or **M&A** without drawing down credit lines and incurring interest expense.\n\nFor **NSG**, I would monitor five core metrics weekly in an **SQL + Power BI Cash Control Dashboard**:\n1. **DSO (Overall & Weighted by Entity/Client):** Separating normal Net-30 terms from true **past-due slippage**, plus tracking **% of AR over 60 and 90 days** to spot bad-debt risk early.\n2. **Unbilled Revenue / Timecard-to-Invoice Lag:** In staffing, delayed supervisor approvals or missing PO numbers stall invoicing before the Net-30 clock even starts. Tracking *Work Date → Invoice Sent Date* is often the fastest hidden cash win.\n3. **DPO & Early-Payment Discount Capture:** Ensuring we pay non-payroll vendors strictly on agreed terms (not early) unless a vendor offers an attractive discount (like *2/10 Net 30*, roughly **36% annualized return**).\n4. **Payroll Funding Cushion / 13-Week Cash Flow Forecast:** Stress-testing upcoming payroll weeks against expected AR collections and debt/revolver covenants.\n5. **Credit Memo & Billing Dispute Rate:** High dispute rates slow collections and indicate upstream data or contract-setup defects.\n\nMy **JPMorgan Chase** background reconciling **8 transactional systems** and enforcing **data quality rules** translates directly here: tight upstream data means clean invoices go out on time, disputes drop, and cash lands in NSG's bank account faster."}, {"num": 9, "category": "AR, AP & Working Capital", "title": "Accounts Receivable (AR) Billing Accuracy, Aging & Error Reduction", "question": "If you noticed a sudden spike in AR aging and client billing disputes after an acquisition, how would you diagnose and fix the root cause?", "words": 328, "answer": "When **AR aging** and **billing disputes** spike after an acquisition, the mistake many teams make is pushing collectors to call clients harder. In reality, **most AR delays are caused upstream** by inaccurate invoices, missing purchase orders, wrong bill rates, or broken invoice delivery—not client unwillingness to pay. I would run a disciplined **root-cause investigation** combining data analysis and process mapping.\n\nFirst, I segment the problem in **SQL** and **Python** instead of staring at one aggregate AR total. I slice open invoices by **entity, aging bucket (0–30, 31–60, 61–90, 90+ days), client, contract type, and dispute reason code**. Usually, the **80/20 rule** applies: a small cluster of accounts or a single broken rate table drives the majority of trapped dollars. I check whether disputes stem from **rate mismatches** (billing table vs. signed MSA), **timecard/job-ticket discrepancies**, **missing client PO/cost-center codes**, or **remittance contact changes** after rebranding.\n\nSecond, I trace the end-to-end **Order-to-Cash (O2C)** workflow using **BPMN** in **Visio/Lucidchart**—just like the **60+ processes** I documented at **KPMG India**. Often during post-merger transitions, handoffs between Sales/Account Management, Payroll/Operations, and Billing break down: signed rate amendments sit in emails instead of entering the billing system.\n\nThird, I automate **pre-billing validation controls** before invoices ever reach a client. At **KPMG India**, I automated manual data processing for a **Fortune 500 insurance client** using **Python and VBA**, saving **240 hours per quarter** and slashing transaction error rates from **14 to 2 per 1,000 records**. At **NSG**, a similar automated pre-bill check flags missing POs, unusual hour spikes, overtime-rate mismatches, and bill-rate/pay-rate margin inversions *before* invoices leave the door.\n\nFinally, I partner with collections and account managers on a **tiered outreach cadence**—clearing top-dollar disputed balances first, resolving systemic billing defects permanently, and tracking **DSO recovery**, **First-Pass Invoice Accuracy %**, and **Dispute Resolution Cycle Time** weekly in **Power BI**."}, {"num": 10, "category": "AR, AP & Working Capital", "title": "Accounts Payable (AP) Optimization, Duplicate Prevention & Vendor Controls", "question": "How would you analyze Accounts Payable and vendor payment structures across portfolio companies to improve cash flow and strengthen financial controls?", "words": 328, "answer": "Across a multi-company portfolio like **Noor Staffing Group**, **Accounts Payable (AP)** offers two immediate levers: **hard cost/control protection** (stopping overpayments, duplicate invoices, and fraud) and **cash-flow optimization** (consolidating vendor spend and standardizing payment terms).\n\nI start by consolidating AP sub-ledgers across acquired companies using **SQL** and **Python** to build a **unified Vendor Spend Cube**. That immediately reveals **fragmented tail spend**—for instance, three acquired branches buying background checks, drug screening, fuel cards, office supplies, or recruiting software from different vendors at inconsistent rates. Pooling that volume lets NSG negotiate **volume discounts** and shift fragmented small-dollar purchases onto controlled contracts or corporate cards with rebate structures.\n\nSecond, I evaluate **payment term discipline and cash timing**. I compare *actual payment date minus invoice date* against *contracted vendor terms*. Surprisingly often, legacy AP teams pay Net-30 vendors on Day 12 simply out of habit—giving away free liquidity. Aligning payment runs to contracted due dates (such as **twice-weekly ACH batches** triggered precisely by due date) improves **DPO** and smooths weekly cash outflows around peak **payroll funding dates**. Simultaneously, I run a quick ROI check on any **early-payment discounts**: capturing a *2/10 Net 30* discount makes sense when NSG has excess liquidity or a borrowing cost below its annualized yield.\n\nThird, I embed **automated AP control checks** before payment release:\n- **Three-way match verification** (Purchase Order ↔ Receipt/Service Verification ↔ Invoice) for material spend.\n- **Duplicate invoice detection** in **SQL/Python** using fuzzy checks on vendor ID, invoice amount, normalized invoice number, and close posting dates (catching typos like `INV-1042` vs. `INV-1042A`).\n- **Master-vendor change controls** requiring independent callback verification before modifying bank/ACH routing details, protecting against **BEC (Business Email Compromise) fraud**.\n\nThis draws directly on my **JPMorgan Chase** data-quality mindset (**85 → 14 discrepancies/quarter**) and my **UConn** **fraud detection modeling** (**0.94 ROC-AUC**), turning AP from a reactive bill-paying desk into a disciplined cash and risk-control engine."}, {"num": 11, "category": "Audit, Internal Controls & Governance", "title": "Financial & Operational Audits, SOX Principles & Internal Controls", "question": "Tell me about your experience supporting audits, compliance, or internal controls, and how you would apply those habits at a fast-growing private company like NSG.", "words": 337, "answer": "Fast-growing companies that scale through **M&A** often outgrow their informal internal controls—what worked for a single $20M firm breaks down when you run multiple entities, states, and payroll engines. My background in **banking (JPMorgan Chase)** and **Big 4 advisory (KPMG India)** trained me to build **lightweight, practical internal controls** that prevent material errors and keep the company **audit-ready** without burying operators in bureaucracy.\n\nAt **JPMorgan Chase**, I partnered with product owners and **5 cross-functional groups** to gather and prioritize requirements for a **regulatory compliance platform**, authoring **60+ user stories**, acceptance criteria, and approved **BRD/FRD specifications**. I also understand **SOX-style control design** fundamentals: **Segregation of Duties (SoD)** (the person who sets up a vendor or employee cannot also approve and release the payment), **authorization matrices** (tiered sign-off limits for credits, write-offs, and capital spend), **reconciliation timeliness** (signed-off monthly tie-outs of cash, AR, AP, and payroll liabilities), and **complete audit trails** showing *who changed what, when, and why*.\n\nAt **NSG**, participating in financial and operational audits would follow four disciplined steps:\n1. **Risk-Based Scoping:** Focus testing on high-risk cycles first—revenue/billing completeness, payroll accuracy and tax filings, cash disbursements, and intercompany eliminations between portfolio entities.\n2. **Full-Population Data Analytics:** Rather than manually sampling 25 invoices in Excel, I use **SQL** and **Python** to test **100% of the transaction population** for anomalies—weekend journal entries, round-dollar vendor bills, duplicate employee bank accounts, or rate overrides above policy thresholds.\n3. **Process Standardization:** Documenting controls cleanly in **BPMN** (**Visio/Lucidchart**) so newly acquired teams inherit one consistent **Standard Operating Procedure (SOP)**—echoing my **60+ documented processes** at **KPMG India**.\n4. **Tracked Remediation:** Logging control gaps in **Jira** (or an action tracker) with root cause, owner, and target close date, and re-testing before marking findings closed.\n\nGood controls do not slow a growing company down—they protect **margins**, keep **lenders and auditors confident**, and give leadership clean data to buy and integrate the next acquisition faster."}, {"num": 12, "category": "Audit, Internal Controls & Governance", "title": "Data Quality Governance, UAT & Change-Control Discipline", "question": "How do you make sure system updates, ERP migrations, or new financial processes don't introduce silent reporting or payroll errors?", "words": 351, "answer": "The scariest bugs in finance and operations are not system crashes—they are **silent data errors**, like a decimal shift in a tax rate, a dropped mapping row during an ERP upgrade, or a duplicated revenue join in a dashboard. My defense against silent failures is a combination of **formal UAT governance** and **automated data quality rules**, both of which I owned directly at **JPMorgan Chase**.\n\nDuring a **loan origination system update** at **JPMorgan Chase**, I authored and executed **150+ UAT test cases** covering happy paths, edge cases, regulatory validations, and downstream data outputs. I logged **28 defects in Jira**, classified them by business severity, coordinated reproduction and fix verification with engineering under **SDLC governance**, and withheld sign-off until critical issues were fully resolved and regression-tested. That same rigor applies directly whenever **NSG** migrates an acquired company onto its ERP, payroll system, or consolidation model.\n\nIn practice, for any process or system cutover, I enforce four concrete gates:\n1. **Requirements Traceability:** Every business rule—overtime thresholds, bill-rate markup logic, AR aging buckets, **chart-of-accounts mapping**—is written down in clear **BRD/FRD** or **acceptance criteria** so nothing is left to verbal assumption.\n2. **Parallel Run & Penny-for-Penny Reconciliation:** Before retiring a legacy system, run old and new engines side-by-side for at least one billing/payroll cycle and reconcile outputs down to the penny using **SQL** and **Python**. Investigate *every* variance—even small ones—because a $12 mismatch on one employee could indicate a systematic formula bug.\n3. **Automated Data Quality Checks:** Build permanent rules checking **completeness** (zero unexpected nulls), **uniqueness** (no duplicate IDs or invoices), **referential integrity** (every invoice maps to a valid client and entity), and **reasonableness** (flagging out-of-range pay rates or hours). At **JPMorgan Chase**, these rules cut quarterly discrepancies from **85 to 14**.\n4. **Post-Cutover Hypercare:** Monitor daily reconciliation exceptions closely for the first 30 days after go-live with clear rollback criteria and fast escalation paths.\n\nThat approach ensures NSG modernizes systems and absorbs acquisitions smoothly without risking paychecks, client invoices, or executive trust in the numbers."}, {"num": 13, "category": "Audit, Internal Controls & Governance", "title": "Continuous Auditing & Anomaly/Fraud Detection Analytics", "question": "You built an AI-powered financial fraud detection system in grad school. How could that analytical mindset help NSG's audit, finance, and operations teams?", "words": 323, "answer": "During my **Master of Science in Business Analytics & Project Management** at the **University of Connecticut School of Business**, I built an **AI-Powered Financial Fraud Detection System** trained on **500K+ synthetic financial records** using **Python** and **scikit-learn** (ensemble models including **Random Forest** and **XGBoost**). It achieved **0.94 ROC-AUC** and delivered a **3x reduction in false positives** compared to baseline rules, which I presented in an interactive **Tableau** dashboard showing **precision-recall curves** and transaction-level risk segmentation for a faculty panel.\n\nThe real lesson from that project—and the reason it transfers directly to **Noor Staffing Group**—is **not** that every business problem needs a complex ML model. It is knowing how to **cut alert fatigue while catching real financial leakage** across high-volume operational data.\n\nIn **staffing**, **payroll**, and **moving & storage**, traditional rule-based audits often produce either *zero visibility* (tiny manual samples) or *too many false alarms* (analysts ignore alerts because 95% are harmless). Applying my fraud-detection and **statistical modeling** mindset at NSG unlocks practical, high-ROI use cases right away:\n- **Payroll & Timecard Anomaly Detection:** Flagging duplicate worker profiles sharing the same bank account or SSN pattern, sudden impossible shift-hour spikes, ghost employees after termination dates, or off-cycle manual check overrides.\n- **AP & Expense Leakage Checks:** Identifying split invoices sitting just under approval thresholds (e.g., two $4,900 invoices to dodge a $5,000 sign-off), duplicate vendor bills, or unusual billing increases from subcontractors.\n- **Moving Claims & Billing Leakage:** Highlighting branches or routes with abnormal damage-claim frequency, heavy unapproved discounting, or unbilled overtime/packing charges.\n\nJust as I did in my **Tableau** risk-segmentation tool, I prioritize **explainability** over black-box complexity: leadership and auditors should immediately see *why* a transaction was flagged, its estimated dollar exposure, and the exact evidence trail. Combined with my **SQL** and **Python** automation background, that lets NSG shift from *rearview-mirror annual audits* to *proactive, continuous exception monitoring*."}, {"num": 14, "category": "Payroll Compliance & Benefits", "title": "Multi-State Payroll Regulations, Tax Compliance & Exception Auditing", "question": "Since staffing operates across multiple states with complex tax and wage laws, how would you approach payroll compliance analysis and minimize regulatory risk?", "words": 333, "answer": "For a workforce solutions business like **Noor Staffing Group**, **multi-state payroll compliance** is not a back-office clerical function—it is a core **margin and regulatory risk** function. One missed state tax registration, overtime miscalculation, or worker misclassification can trigger compounding penalties, retroactive interest, and client liability across dozens of jurisdictions.\n\nWhile I am early in mastering every state-specific payroll statute firsthand, I understand the structural mechanics and know how to build the **analytical controls** that catch compliance gaps early. First, **multi-state payroll sits on four moving pillars**:\n1. **Work-Location vs. Resident-Location Tax Nexus:** Withholding federal (**FICA**, **FITW**), state income tax, local municipal taxes, and state unemployment (**SUTA/FUTA**) based on *where work is actually performed*—plus managing reciprocity agreements when workers commute across state lines.\n2. **Wage & Hour Rules (FLSA & State Variations):** Federal overtime is 1.5x over 40 hours/week, but states like California impose daily overtime, meal/rest-break premiums, and stricter final-paycheck deadlines.\n3. **Worker Classification (W-2 vs. 1099 & Exempt vs. Non-Exempt):** Misclassifying core staffing workers as independent contractors creates severe IRS and DOL exposure.\n4. **Post-Acquisition Entity Hygiene:** Newly acquired companies may have unaligned **FEINs**, **SUTA experience ratings**, or unfiled state notices that must be mapped cleanly before merging payrolls.\n\nMy approach to supporting NSG's payroll compliance team focuses on **systematic reconciliation and exception auditing** using **SQL**, **Python**, and **Excel**:\n- Running **pre-payroll variance audits** comparing gross-to-net register changes, unusually high/low effective tax rates by state, and missing state tax IDs *before* ACH funds move.\n- Reconciling **payroll registers → General Ledger → Quarterly 941/SUTA filings → Bank debits** so tax liabilities never quietly drift out of balance.\n- Documenting clear **compliance checklists and escalation SOPs**—drawing on my **regulatory compliance platform** requirements work (**60+ user stories, BRD/FRD**) at **JPMorgan Chase** and my **data error reduction (14 → 2 per 1,000 records)** at **KPMG India**.\n\nThat pairs fast regulatory learning with rock-solid operational execution from day one."}, {"num": 15, "category": "Payroll Compliance & Benefits", "title": "Employee Benefits Administration, Deductions & Carrier Reconciliation", "question": "How would you evaluate and standardize employee benefits administration and billing reconciliations across acquired portfolio companies?", "words": 322, "answer": "When **NSG** acquires staffing or moving companies, **employee benefits administration** frequently becomes a hidden source of **P&L leakage** and **compliance risk**. Common issues include paying insurance carriers for terminated employees who were never disenrolled, mismatched payroll deduction rates after annual renewals, inconsistent **ACA (Affordable Care Act)** eligibility tracking for variable-hour temporary workers, and duplicate overlapping plans across subsidiaries.\n\nI would standardize benefits operations using the same **reconciliation-first, process-driven approach** I applied to transactional systems at **JPMorgan Chase** and insurance workflows at **KPMG India**:\n1. **Monthly Carrier Bill-to-Payroll Reconciliation:** Build a repeatable **SQL / Python / Excel** matching script comparing three sources: *(a) Active HRIS/Employee Eligibility Roster*, *(b) Payroll Deduction Register (employee + employer shares)*, and *(c) Monthly Carrier Invoice (medical, dental, vision, 401k, workers' comp)*. Every mismatch breaks into a clear action bucket: **retroactive termination credit** (free cash recovery!), **missed deduction** (margin protection), or **enrollment delay** (compliance risk).\n2. **ACA & Eligibility Tracking for Staffing:** Staffing firms face strict **ACA Employer Mandate** rules for variable-hour employees averaging 30+ hours/week over measurement periods. Automating rolling-average hour calculations in **SQL** and surfacing approaching thresholds in **Power BI** gives HR and Operations advance notice instead of surprise penalty notices.\n3. **Standardized Benefits Playbook & Broker Consolidation:** After stabilizing acquired entities, analyze **total plan cost per covered employee**, **employee participation rates**, and **renewal trend drivers** across the portfolio. Pooling headcount under unified broker and carrier renewals often unlocks better pricing and simplifies onboarding for HR teams.\n\nAt **KPMG India**, my **Fortune 500 insurance** automation cut transaction errors from **14 to 2 per 1,000 records** and saved **240 hours per quarter**—proving how clean reconciliation automation turns a messy, recurring administrative burden into a reliable, cost-saving operation. I would also document standardized **open-enrollment**, **life-event change**, and **COBRA notice checklists** in **Confluence** and **BPMN** so every branch HR coordinator follows one consistent, audit-ready workflow across all acquired subsidiaries."}, {"num": 16, "category": "Business Operations & Leadership", "title": "Tell Me About Yourself & Why Noor Staffing Group's LDP?", "question": "Tell me about yourself and why you are excited to join Noor Staffing Group's Business Operations Analyst Leadership Development Program in NYC.", "words": 322, "answer": "I am a **Business Analyst** with **3+ years of experience** turning messy transactional and operational data into clear decisions across **banking and Big 4 consulting**, backed by a **Master of Science in Business Analytics & Project Management** from the **University of Connecticut School of Business** (graduated May 2025).\n\nI started my career at **KPMG India** as a Business Analyst, where I evaluated financial and operational metrics across **8 client engagements**, automated manual insurance processing in **Python and VBA** (saving **240 hours per quarter** and cutting error rates from **14 to 2 per 1,000 records**), documented **60+ BPMN processes** supporting an **SAP ERP migration**, and co-led **30+ stakeholder workshops**. After completing my master's degree at **UConn**—where I also built an **AI-powered fraud detection model** on **500K+ records** achieving **0.94 ROC-AUC**—I joined **JPMorgan Chase & Co.** in Hartford, CT. There, I built **SQL** and **Python** reconciliations across **8 source systems** (slashing monthly close from **3 days to 4 hours**), deployed **Power BI (DAX)** dashboards across **3 business units** (saving **30+ hours per month**), authored **60+ user stories and BRD/FRDs** for a regulatory compliance platform, ran **150+ UAT test cases**, and reduced quarterly data discrepancies from **85 to 14**.\n\nWhat excites me specifically about **Noor Staffing Group's Business Operations Analyst Leadership Development Program** is the **hands-on breadth and proximity to decision-making**. Most entry-level analyst programs silo you inside one narrow queue for three years. At **NSG**, working onsite at your **New York City headquarters** alongside senior leadership across **M&A due diligence, integration, P&L analysis, AR/AP, audit controls, payroll compliance, and core operations** matches exactly how I want to grow—into a well-rounded **business operator and future leader** who understands how companies actually make money, manage cash, integrate acquisitions, and scale reliably. I am ready to relocate/work onsite in NYC and contribute rigorous analytical speed and ownership from day one."}, {"num": 17, "category": "Business Operations & Leadership", "title": "Workflow Evaluation, BPMN Mapping & Eliminating Operational Inefficiencies", "question": "Walk me through a concrete example of how you evaluated an inefficient business workflow from scratch and turned it into a measurable operational improvement.", "words": 327, "answer": "My favorite framework for fixing operational bottlenecks is **Map → Measure → Simplify → Automate**—never automate a broken manual process without fixing the underlying workflow first. Two experiences from my resume illustrate this end-to-end.\n\nFirst, at **JPMorgan Chase**, our monthly data reconciliation across **8 source systems** was consuming **3 full business days** every single cycle. Rather than immediately writing a quick script to patch symptoms, I first mapped every extraction step, manual Excel copy-paste handoff, lookup rule, and exception sign-off. That exposed two root causes: redundant cross-system queries running sequentially without indexing, and inconsistent formatting rules that forced analysts to manually hunt mismatches across spreadsheets. I redesigned the extraction logic using **optimized SQL queries** and built repeatable **Python** scripts that standardized schemas, flagged true exceptions automatically, and produced a reconciled summary package. The impact was immediate: **monthly reconciliation dropped from 3 days to 4 hours**, freeing analyst capacity for higher-value lending risk review and improving close reliability. In parallel, working with data engineers to enforce upstream **data quality rules** cut recurring quarterly discrepancies from **85 to 14**.\n\nSecond, at **KPMG India**, I supported a **Fortune 500 insurance client** drowning in manual data entry and recurring errors. By mapping the process end-to-end—part of my broader consulting track record documenting **60+ BPMN workflows** in **Visio** and **Lucidchart**—I isolated repetitive transformation and validation steps and automated them with **Python and VBA scripts**. That saved **240 hours per quarter** and slashed transaction error rates from **14 to 2 per 1,000 records**.\n\nAt **Noor Staffing Group**, I would apply that exact **Map → Measure → Simplify → Automate** loop to onboarding, timecard-to-invoice billing, AP approvals, and post-acquisition branch integration—making sure every improvement shows up in real hours saved, fewer errors, or faster cash flow. I also make it a rule to validate every redesigned workflow with frontline operators during **UAT** and track post-launch KPIs for 60 days so gains actually stick."}, {"num": 18, "category": "Business Operations & Leadership", "title": "Stakeholder Management & Requirements Gathering Across Cross-Functional Teams", "question": "How do you manage cross-functional stakeholders who have competing priorities or vague requirements—especially when working across Finance, Ops, HR, and Leadership?", "words": 303, "answer": "In a diversified portfolio like **NSG**, Finance cares about auditability and cash timing, Operations cares about speed and serving clients, Payroll/HR cares about accuracy and compliance, and Executive Leadership cares about margin and scalable growth. When those groups disagree—or when a leader says *\"fix our reporting\"* without spelling out specifics—the analyst's real job is **structuring ambiguity into clear consensus**.\n\nI follow a disciplined four-part approach sharpened across **30+ stakeholder workshops** at **KPMG India** (where my **BRD/FRD specifications** passed approval within **2 review cycles**) and **5 cross-functional groups** on a regulatory compliance platform at **JPMorgan Chase** (where I authored **60+ user stories and acceptance criteria**):\n\n1. **Start With the Decision, Not the Data:** Before building a model or dashboard, I ask every stakeholder: *\"What decision will you make differently next Monday once you have this answer?\"* That immediately trims nice-to-have noise and exposes true priorities.\n2. **Make Current-State Friction Visible:** Putting a simple **one-page BPMN process map** or **SQL reconciliation table** on the screen turns opinionated debates (*\"Billing is always late\"* vs. *\"Sales sends bad rates\"*) into objective facts everyone can align around.\n3. **Write Down Explicit Trade-Offs:** When deadlines conflict, I document scope, effort, risk, and impact clearly in **Jira/Confluence** or a brief memo—giving leadership concrete options (*\"Ship core P&L reconciliation Friday; phase automated alerts into Sprint 2\"*) rather than silently missing dates or saying no.\n4. **Close the Loop With Structured Sign-Off:** I summarize workshop decisions in writing within 24 hours, define measurable **acceptance criteria**, and verify delivery through **UAT** before calling anything done.\n\nThat communication discipline is essential in an executive-facing **Leadership Development Program**, where earning trust quickly from principals, branch managers, and back-office teams determines how fast you can drive real change."}, {"num": 19, "category": "Business Operations & Leadership", "title": "Executive Communication: Turning Complex Data into Actionable Recommendations", "question": "Imagine a senior principal at NSG gives you a messy export from a newly acquired branch and asks for a recommendation in 24 hours. Walk me through how you structure your work and presentation.", "words": 303, "answer": "When a senior executive needs a **decision-ready answer in 24 hours**, perfectionism is the enemy—what matters is **speed, verified core numbers, clear assumptions, and a concrete recommendation**. I structure my sprint into four focused time blocks.\n\nIn the **first 2 hours (Scoping & Sanity Check)**, I clarify the core decision (e.g., *Fix pricing? Cut overhead? Hold integration?*) and profile the raw export using **Python (Pandas)** or **SQL/Excel**: row counts, date coverage, duplicate records, missing fields, and tie-outs to summary totals. I never draw conclusions from unverified totals—if 4% of rows have missing costs or duplicate IDs, I note and isolate them immediately so the insight stays honest.\n\nIn the **next 4–6 hours (80/20 Analytical Cut)**, I avoid exploring twenty minor tangents. I focus on the **three biggest levers** of financial and operational performance: **Revenue/Volume trend**, **Gross Margin / Unit Cost breakdown**, and **Cash/Working Capital leakage (AR aging, billing errors, overtime)**. I segment by client, branch, or service line to find the exact pockets driving variance—applying the analytical habits from **8 consulting engagements at KPMG India** and **multi-unit lending dashboards at JPMorgan Chase**.\n\nIn the **next 2 hours (Executive Synthesis)**, I build a crisp **one-page memo or 3–5 slide deck** using the **Pyramid Principle (Answer First)**:\n- **Headline Recommendation** up front in two sentences (what to do, expected dollar/margin impact, urgency).\n- **Supporting Evidence** (3 clean charts/tables—no raw spreadsheet dumps).\n- **Data Limitations & Assumptions** stated transparently so leadership knows what still needs full diligence verification.\n- **30-60-90 Day Action Plan** with owners, risks, and quick wins.\n\nSenior principals do not want a tour of my SQL queries or Python scripts—they want confidence that the numbers were tested rigorously and a clear, practical path forward they can approve on the spot."}, {"num": 20, "category": "Business Operations & Leadership", "title": "Entrepreneurial Ownership, Competing Priorities & Leadership Readiness", "question": "This program expects high ownership, adaptability across rotating domains, and long-term leadership potential. How do you manage competing priorities and grow quickly in an unfamiliar domain?", "words": 311, "answer": "The reason I am targeting **Noor Staffing Group's Leadership Development Program**—working onsite in **New York City** directly with senior executives—is precisely because I thrive when **learning curves are steep and ownership is real**. Over the past five years, I have deliberately stepped into unfamiliar, high-stakes environments and delivered measurable results quickly.\n\nMoving from **consulting in India (KPMG)** into a rigorous **U.S. graduate program (UConn MS Business Analytics & Project Management)** and then directly into **enterprise banking (JPMorgan Chase)** required absorbing new regulatory rules, industry metrics, and stakeholder expectations fast. Whenever I enter a new domain—like **multi-state payroll taxes** or **moving & storage fleet economics**—I use a repeatable **30-day ramp system**:\n1. **Shadow the Real Work First:** Spend time sitting beside payroll specialists, AP clerks, AR collectors, and branch operators to see *where the spreadsheet really breaks*, not just what the org chart says.\n2. **Follow the Cash & Risk Trail:** Map how a dollar enters the business (contract → service/timecard → invoice → cash collected) and how it leaves (payroll, tax, vendor AP, claims). Everything in business operations becomes clear once you trace cash flow.\n3. **Ship One High-Value Quick Win Early:** Pick one manual pain point causing friction every week, fix it reliably, and earn trust before proposing larger transformations.\n\nWhen **multiple high-priority deadlines collide**—for instance, a live M&A data room request, a month-end reconciliation issue, and a stakeholder UAT review—I triage using **Downstream Financial & Deadline Impact**: protect payroll/cash/compliance accuracy first, communicate ETA trade-offs proactively before anyone has to chase me, and track open deliverables visibly (just as I managed **28 Jira defects**, **150+ UAT cases**, and **60+ user stories** under **Agile/SDLC** governance). I am hungry to roll up my sleeves, earn increasing responsibility through execution, and build toward a true operational leadership seat at **NSG**."}];
+    const categories = ["M&A Due Diligence & Integration", "Finance, Accounting & P&L Analysis", "AR, AP & Working Capital", "Audit, Internal Controls & Governance", "Payroll Compliance & Benefits", "Business Operations & Leadership"];
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatAnswer(text) {
+      const escaped = escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+      const blocks = escaped.split(/\n\n+/);
+      let out = "";
+      for (const b of blocks) {
+        const lines = b.split(/\n/);
+        const isBullet = lines.every(l => /^\s*-\s+/.test(l) || l.trim() === "");
+        const isNum = lines.every(l => /^\s*\d+\.\s+/.test(l) || l.trim() === "");
+        if (isBullet && lines.length > 0 && /^\s*-\s+/.test(lines[0])) {
+          out += "<ul>" + lines.filter(l => l.trim()).map(l => "<li>" + l.replace(/^\s*-\s+/, "") + "</li>").join("") + "</ul>";
+        } else if (isNum && lines.length > 0 && /^\s*\d+\.\s+/.test(lines[0])) {
+          out += "<ol>" + lines.filter(l => l.trim()).map(l => "<li>" + l.replace(/^\s*\d+\.\s+/, "") + "</li>").join("") + "</ol>";
+        } else {
+          const mixedBulletIdx = lines.findIndex(l => /^\s*[-\d]+[.)]?\s+/.test(l) && (/^\s*-\s+/.test(l) || /^\s*\d+\.\s+/.test(l)));
+          if (mixedBulletIdx > 0) {
+            out += "<p>" + lines.slice(0, mixedBulletIdx).join("<br>") + "</p>";
+            const rest = lines.slice(mixedBulletIdx);
+            const tag = /^\s*\d+\./.test(rest[0]) ? "ol" : "ul";
+            out += `<${tag}>` + rest.filter(l => l.trim()).map(l => "<li>" + l.replace(/^\s*(-|\d+\.)\s+/, "") + "</li>").join("") + `</${tag}>`;
+          } else {
+            out += "<p>" + lines.join("<br>") + "</p>";
+          }
+        }
+      }
+      return out;
+    }
+
+    function loadProgress() {
+      try { return JSON.parse(localStorage.getItem(PROG_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveProgress(arr) {
+      localStorage.setItem(PROG_KEY, JSON.stringify(arr));
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById("categoryPills");
+      let html = `<button class="filter-pill active" onclick="filterCategory('all', this)">All (${itemsData.length})</button>`;
+      for (const cat of categories) {
+        const count = itemsData.filter(i => i.category === cat).length;
+        const safeCat = cat.replace(/'/g, "\'");
+        html += `<button class="filter-pill" onclick="filterCategory('${safeCat}', this)">${escapeHtml(cat)} (${count})</button>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function renderCards() {
+      const done = new Set(loadProgress());
+      const wrap = document.getElementById("qList");
+      wrap.innerHTML = itemsData.map(item => {
+        const checked = done.has(item.num);
+        const searchBlob = `${item.title} ${item.question} ${item.category} ${item.answer}`.toLowerCase().replace(/"/g, "&quot;");
+        return `
+          <article class="q-card ${checked ? 'completed' : ''}" id="card-${item.num}" data-cat="${escapeHtml(item.category)}" data-search="${searchBlob}">
+            <div class="q-top">
+              <div class="q-badges">
+                <span class="q-num">Q${item.num}</span>
+                <span class="q-cat">${escapeHtml(item.category)}</span>
+                <span class="q-words">${item.words} words</span>
+              </div>
+              <div class="q-actions">
+                <button class="copy-btn" onclick="copyAnswer(${item.num}, this)">Copy Answer</button>
+                <label class="check-label">
+                  <input type="checkbox" class="q-checkbox" ${checked ? 'checked' : ''} onchange="toggleComplete(${item.num})">
+                  Reviewed
+                </label>
+              </div>
+            </div>
+            <h3 class="q-title">${escapeHtml(item.title)}</h3>
+            <div class="q-prompt">“${escapeHtml(item.question)}”</div>
+            <div class="q-answer">${formatAnswer(item.answer)}</div>
+          </article>
+        `;
+      }).join("");
+      updateProgress();
+    }
+
+    function toggleComplete(num) {
+      const card = document.getElementById(`card-${num}`);
+      const cb = card.querySelector(".q-checkbox");
+      const done = new Set(loadProgress());
+      if (cb.checked) {
+        done.add(num);
+        card.classList.add("completed");
+      } else {
+        done.delete(num);
+        card.classList.remove("completed");
+      }
+      saveProgress([...done]);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = itemsData.length;
+      const checked = document.querySelectorAll(".q-checkbox:checked").length;
+      const pct = total > 0 ? (checked / total) * 100 : 0;
+      document.getElementById("topProgress").style.width = pct + "%";
+      document.getElementById("readCounter").innerText = `${checked} / ${total} Reviewed`;
+    }
+
+    let activeCategory = 'all';
+
+    function filterCategory(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      applyFilterAndSearch();
+    }
+
+    function handleSearch() { applyFilterAndSearch(); }
+
+    function applyFilterAndSearch() {
+      const query = document.getElementById("globalSearch").value.toLowerCase().trim();
+      document.querySelectorAll(".q-card").forEach(card => {
+        const cardCat = card.getAttribute("data-cat");
+        const cardSearch = card.getAttribute("data-search");
+        const matchesCat = (activeCategory === 'all' || cardCat === activeCategory);
+        const matchesQuery = (!query || cardSearch.includes(query));
+        card.style.display = (matchesCat && matchesQuery) ? "block" : "none";
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById("globalSearch").value = "";
+      filterCategory('all', document.querySelector(".filter-pill"));
+    }
+
+    function copyAnswer(num, btn) {
+      const item = itemsData.find(i => i.num === num);
+      if (!item) return;
+      const text = `Q${item.num}: ${item.title}\nQuestion: "${item.question}"\n\nAnswer (Keerthi Musunuru - First-Person POV):\n${item.answer}`;
+      navigator.clipboard.writeText(text).then(() => showToast(btn));
+    }
+
+    function showToast(btn) {
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      if (btn) {
+        const orig = btn.innerText;
+        btn.innerText = "✓ Copied!";
+        setTimeout(() => btn.innerText = orig, 1800);
+      }
+      setTimeout(() => toast.style.display = "none", 2200);
+    }
+
+    function unlockApp(e) {
+      if (e) e.preventDefault();
+      const val = document.getElementById("passInput").value.trim();
+      if (val === PASSCODE) {
+        localStorage.setItem(AUTH_KEY, "true");
+        revealContent();
+      } else {
+        const err = document.getElementById("lockError");
+        const box = document.getElementById("lockBox");
+        err.style.display = "block";
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+      }
+    }
+
+    function lockApp() {
+      localStorage.removeItem(AUTH_KEY);
+      document.getElementById("appContent").style.display = "none";
+      document.getElementById("lockScreen").style.display = "flex";
+      document.getElementById("passInput").value = "";
+      document.getElementById("lockError").style.display = "none";
+    }
+
+    function revealContent() {
+      document.getElementById("lockScreen").style.display = "none";
+      const app = document.getElementById("appContent");
+      app.style.display = "block";
+      requestAnimationFrame(() => app.style.opacity = "1");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPills();
+      renderCards();
+      if (localStorage.getItem(AUTH_KEY) === "true") {
+        revealContent();
+      }
+    });
+  </script>
+</body>
+</html>
