@@ -181,395 +181,364 @@ def generate_html():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noor Staffing Group — Business Operations Analyst LDP Prep Suite · Keerthi Musunuru</title>
+  <title>Keerthi Musunuru — Noor Staffing Group Business Operations Analyst LDP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {{
-      --bg-base: #06090f;
-      --bg-surface: #0c1220;
-      --bg-card: #121a2d;
-      --bg-card-hover: #18233d;
-      --border: #203052;
-      --border-accent: #4f8ef7;
-      --text-main: #f8fafc;
-      --text-muted: #9aa8c4;
-      --text-dim: #687696;
-      --nsg-blue: #4f8ef7;
-      --nsg-indigo: #7c6af5;
-      --nsg-teal: #2dd4bf;
-      --nsg-emerald: #10b981;
-      --nsg-amber: #f59e0b;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      color-scheme: light;
+      --primary: #000000;
+      --on-primary: #ffffff;
+      --ink: #000000;
+      --body: #5e5e5e;
+      --mute: #afafaf;
+      --canvas: #ffffff;
+      --canvas-soft: #efefef;
+      --canvas-softer: #f3f3f3;
+      --pressed: #e2e2e2;
+      --border: #e2e2e2;
+      --footer-bg: #000000;
+      --footer-ink: #ffffff;
+      --footer-mute: #afafaf;
+      --shadow-card: rgba(0, 0, 0, 0.16) 0px 4px 16px 0px;
+      --shadow-float: rgba(0, 0, 0, 0.16) 0px 2px 8px 0px;
+      --font: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }}
+
+    html.dark {{
+      color-scheme: dark;
+      --primary: #ffffff;
+      --on-primary: #000000;
+      --ink: #ffffff;
+      --body: #b3b3b3;
+      --mute: #737373;
+      --canvas: #000000;
+      --canvas-soft: #1a1a1a;
+      --canvas-softer: #141414;
+      --pressed: #282828;
+      --border: #282828;
+      --footer-bg: #111111;
+      --footer-ink: #ffffff;
+      --footer-mute: #a3a3a3;
+      --shadow-card: rgba(0, 0, 0, 0.6) 0px 4px 20px 0px;
+      --shadow-float: rgba(0, 0, 0, 0.5) 0px 2px 10px 0px;
     }}
 
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.65;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 24px;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }}
 
     /* LOCK SCREEN */
     #lockScreen {{
       position: fixed; inset: 0;
-      background: radial-gradient(circle at top right, #172347 0%, #070b14 55%, #03050a 100%);
+      background: var(--canvas-soft);
       display: flex; align-items: center; justify-content: center;
-      z-index: 99999; padding: 1.5rem;
+      z-index: 99999; padding: 24px;
     }}
     .lock-box {{
-      background: rgba(12, 18, 32, 0.96);
-      backdrop-filter: blur(24px);
-      border: 1px solid rgba(79, 142, 247, 0.4);
-      border-radius: 22px;
-      padding: 2.75rem 2.5rem;
-      max-width: 500px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.9), 0 0 55px rgba(79, 142, 247, 0.18);
-    }}
-    .lock-logo-mark {{
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      margin-bottom: 1.25rem; font-size: 2.2rem; font-weight: 900; letter-spacing: -0.04em;
-    }}
-    .lock-txt-1 {{ color: #ffffff; }}
-    .lock-txt-2 {{
-      background: linear-gradient(135deg, #4f8ef7, #2dd4bf);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }}
-    .lock-badge-pill {{
-      background: linear-gradient(135deg, rgba(79, 142, 247, 0.2), rgba(124, 106, 245, 0.2));
-      border: 1px solid rgba(79, 142, 247, 0.45);
-      padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; color: #93c5fd;
-      font-family: var(--font-mono); margin-left: 6px; font-weight: 700;
-    }}
-    .lock-box h2 {{ font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }}
-    .lock-box p {{ color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.75rem; }}
-    .input-group {{ position: relative; margin-bottom: 1.25rem; }}
-    .input-group input {{
-      width: 100%;
-      background: rgba(6, 9, 15, 0.92);
+      background: var(--canvas);
       border: 1px solid var(--border);
-      padding: 0.95rem 1.2rem;
-      border-radius: 12px;
-      color: #fff;
-      font-size: 1.05rem;
-      outline: none;
-      transition: all 0.2s;
-      text-align: center;
-      letter-spacing: 0.12em;
-    }}
-    .input-group input:focus {{
-      border-color: var(--nsg-blue);
-      box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.25);
-    }}
-    .unlock-btn {{
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 440px;
       width: 100%;
-      background: linear-gradient(135deg, #4f8ef7, #7c6af5);
-      color: #ffffff;
-      border: none;
-      padding: 0.95rem;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s;
-      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-card);
     }}
-    .unlock-btn:hover {{
-      transform: translateY(-1px);
-      box-shadow: 0 10px 25px -5px rgba(79, 142, 247, 0.5);
+    .lock-brand {{
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px;
     }}
-    .lock-error {{ color: #f87171; font-size: 0.85rem; margin-top: 0.85rem; display: none; font-weight: 500; }}
+    .lock-brand-name {{ font-size: 20px; font-weight: 700; font-feature-settings: "ss01"; }}
+    .lock-brand-pill {{
+      font-size: 12px; font-weight: 500; padding: 4px 10px;
+      border-radius: 999px; background: var(--canvas-soft); color: var(--ink);
+    }}
+    .lock-box h2 {{ font-size: 28px; font-weight: 700; line-height: 36px; font-feature-settings: "ss01"; margin-bottom: 8px; }}
+    .lock-box p {{ color: var(--body); font-size: 14px; line-height: 20px; margin-bottom: 24px; }}
+    .lock-box p strong {{ color: var(--ink); font-weight: 600; }}
+    .input-group {{ margin-bottom: 12px; }}
+    .input-group input {{
+      width: 100%; background: var(--canvas-soft); border: 1px solid transparent;
+      padding: 16px; border-radius: 8px; color: var(--ink); font-family: var(--font);
+      font-size: 16px; outline: none; transition: border-color 0.16s, background 0.16s;
+    }}
+    .input-group input::placeholder {{ color: var(--body); }}
+    .input-group input:focus {{ background: var(--canvas-softer); border-color: var(--ink); }}
+    .btn-pill {{
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 12px 20px; border-radius: 999px;
+      font-family: var(--font); font-size: 16px; font-weight: 500; line-height: 20px;
+      border: none; cursor: pointer; transition: opacity 0.16s, background 0.16s, transform 0.16s;
+    }}
+    .btn-primary {{ background: var(--primary); color: var(--on-primary); width: 100%; }}
+    .btn-primary:hover {{ opacity: 0.86; }}
+    .btn-primary:active {{ transform: scale(0.98); }}
+    .btn-subtle {{ background: var(--canvas-soft); color: var(--ink); font-size: 14px; min-height: 36px; padding: 8px 14px; }}
+    .btn-subtle:hover {{ background: var(--pressed); }}
+    .lock-error {{
+      display: none; margin-top: 12px; font-size: 13px; font-weight: 500; color: var(--ink);
+      background: var(--canvas-soft); border-left: 3px solid var(--ink); padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+    }}
 
-    /* APP LAYOUT */
-    #appContent {{ display: none; opacity: 0; transition: opacity 0.4s ease; }}
-    .top-progress-wrap {{
-      position: fixed; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.06); z-index: 1001;
-    }}
-    #topProgress {{
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--nsg-blue), var(--nsg-indigo), var(--nsg-teal));
-      transition: width 0.3s ease;
-    }}
+    /* APP SHELL */
+    #appContent {{ display: none; }}
+    .progress-track {{ position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--canvas-soft); z-index: 1001; }}
+    #topProgress {{ height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }}
+
     .app-header {{
-      background: rgba(12, 18, 32, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
       position: sticky; top: 3px; z-index: 1000;
-      padding: 1rem 1.5rem;
+      background: var(--canvas); border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
     }}
     .header-inner {{
-      max-width: 1240px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }}
-    .brand {{
-      display: flex; align-items: center; gap: 0.75rem;
-    }}
-    .brand-icon {{
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--nsg-blue), var(--nsg-indigo));
+    .brand {{ display: flex; align-items: center; gap: 12px; }}
+    .brand-mark {{
+      width: 34px; height: 34px; border-radius: 9999px;
+      background: var(--primary); color: var(--on-primary);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1rem; color: #fff;
-      box-shadow: 0 4px 14px rgba(79,142,247,0.35);
+      font-weight: 700; font-size: 13px;
     }}
-    .brand-title {{ font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; }}
-    .brand-sub {{ font-size: 0.78rem; color: var(--text-muted); }}
-    .header-right {{
-      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    .brand-title {{ font-size: 16px; font-weight: 700; line-height: 20px; font-feature-settings: "ss01"; }}
+    .brand-sub {{ font-size: 12px; color: var(--body); line-height: 16px; }}
+    .header-actions {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
+    .stat-pill {{
+      font-size: 13px; font-weight: 500; padding: 8px 14px;
+      border-radius: 999px; background: var(--canvas-soft); color: var(--ink);
     }}
-    .pill-stat {{
-      background: rgba(45, 212, 191, 0.1);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      color: var(--nsg-teal);
-      font-size: 0.78rem; font-weight: 700;
-      padding: 0.35rem 0.8rem; border-radius: 99px;
-      font-family: var(--font-mono);
-    }}
-    .lock-now-btn {{
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.38rem 0.8rem; border-radius: 8px;
-      font-size: 0.78rem; font-weight: 600; cursor: pointer;
-      transition: all 0.2s;
-    }}
-    .lock-now-btn:hover {{ color: #fff; border-color: var(--nsg-blue); }}
 
-    .container {{ max-width: 1240px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }}
+    .container {{ max-width: 1200px; margin: 0 auto; padding: 32px; }}
 
     /* HERO */
     .hero {{
-      background: linear-gradient(135deg, rgba(20, 31, 61, 0.92), rgba(12, 18, 32, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.25rem;
-      margin-bottom: 1.75rem;
-      position: relative;
-      overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px; align-items: start;
+      padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--border);
     }}
-    .hero::before {{
-      content: ""; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px;
-      background: radial-gradient(circle, rgba(124, 106, 245, 0.18), transparent 70%);
-      pointer-events: none;
+    .eyebrow {{
+      font-size: 12px; font-weight: 500; text-transform: uppercase;
+      color: var(--body); margin-bottom: 12px;
     }}
-    .hero-tag {{
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.3rem 0.85rem; border-radius: 99px;
-      background: rgba(79, 142, 247, 0.12); border: 1px solid rgba(79, 142, 247, 0.35);
-      color: #93c5fd; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-      margin-bottom: 1rem;
+    .hero h1 {{
+      font-size: clamp(32px, 4.5vw, 52px); font-weight: 700; line-height: 1.18;
+      font-feature-settings: "ss01"; margin-bottom: 16px;
     }}
-    .hero h1 {{ font-size: clamp(1.7rem, 3.6vw, 2.45rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; margin-bottom: 0.75rem; }}
-    .hero p {{ color: var(--text-muted); max-width: 820px; font-size: 0.96rem; margin-bottom: 1.25rem; }}
-    .metrics-grid {{
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; margin-top: 1.25rem;
-    }}
-    .metric-card {{
-      background: rgba(6, 9, 15, 0.55); border: 1px solid var(--border);
-      border-radius: 12px; padding: 0.9rem 1rem;
-    }}
-    .metric-val {{ font-size: 1.25rem; font-weight: 800; color: var(--nsg-teal); font-family: var(--font-mono); }}
-    .metric-lbl {{ font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }}
+    .hero p {{ color: var(--body); font-size: 18px; line-height: 26px; max-width: 580px; }}
+    .hero p strong {{ color: var(--ink); font-weight: 600; }}
 
-    /* COLLAPSIBLE BRIEFING PANELS */
-    .brief-grid {{
-      display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.75rem;
+    .metrics-card {{
+      background: #000000; color: #ffffff;
+      border-radius: 16px; padding: 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
     }}
+    html.dark .metrics-card {{ background: #1a1a1a; border: 1px solid #282828; }}
+    .metric-val {{ font-size: 20px; font-weight: 700; line-height: 26px; font-feature-settings: "ss01"; }}
+    .metric-lbl {{ font-size: 12px; color: #afafaf; line-height: 16px; margin-top: 2px; }}
+
+    /* BRIEFING PANELS */
+    .brief-grid {{ display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }}
     details.panel {{
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden;
+      background: var(--canvas); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
     }}
     details.panel summary {{
-      padding: 1rem 1.35rem; font-weight: 700; font-size: 0.95rem;
+      padding: 16px 24px; font-size: 16px; font-weight: 500;
       cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
-      color: var(--text-main);
     }}
     details.panel summary::-webkit-details-marker {{ display: none; }}
-    details.panel summary::after {{ content: "▾"; color: var(--nsg-blue); font-size: 1rem; transition: transform 0.2s; }}
-    details.panel[open] summary::after {{ transform: rotate(180deg); }}
-    .panel-body {{ padding: 0 1.35rem 1.25rem; border-top: 1px solid var(--border); overflow-x: auto; }}
-    table.ref-table {{ width: 100%; border-collapse: collapse; margin-top: 0.9rem; font-size: 0.86rem; }}
+    details.panel summary::after {{ content: "+"; font-size: 20px; font-weight: 400; color: var(--ink); }}
+    details.panel[open] summary::after {{ content: "−"; }}
+    .panel-body {{ padding: 0 24px 20px; border-top: 1px solid var(--border); overflow-x: auto; }}
+    table.ref-table {{ width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }}
     table.ref-table th {{
-      text-align: left; padding: 0.65rem 0.8rem; background: rgba(79,142,247,0.08);
-      color: #bfdbfe; border-bottom: 1px solid var(--border); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
+      text-align: left; padding: 12px 16px; background: var(--canvas-soft);
+      color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--border); white-space: nowrap;
     }}
     table.ref-table td {{
-      padding: 0.7rem 0.8rem; border-bottom: 1px solid rgba(32,48,82,0.55); color: #cbd5e1; vertical-align: top;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--body); vertical-align: top;
     }}
     table.ref-table tr:last-child td {{ border-bottom: none; }}
+    table.ref-table td strong {{ color: var(--ink); font-weight: 600; }}
     table.ref-table code {{
-      font-family: var(--font-mono); font-size: 0.8rem; color: var(--nsg-teal);
-      background: rgba(45,212,191,0.09); padding: 0.12rem 0.4rem; border-radius: 4px;
+      font-family: var(--mono); font-size: 13px; color: var(--ink);
+      background: var(--canvas-soft); padding: 2px 6px; border-radius: 6px;
     }}
 
     /* CONTROLS */
-    .controls {{
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.1rem 1.25rem; margin-bottom: 1.5rem;
-      display: flex; flex-direction: column; gap: 0.9rem;
-    }}
-    .search-row {{ display: flex; gap: 0.75rem; flex-wrap: wrap; }}
+    .controls {{ margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }}
+    .search-row {{ display: flex; gap: 12px; flex-wrap: wrap; }}
     #globalSearch {{
       flex: 1; min-width: 240px;
-      background: var(--bg-base); border: 1px solid var(--border);
-      border-radius: 10px; padding: 0.72rem 1rem; color: #fff; font-size: 0.92rem;
-      outline: none; transition: border-color 0.2s;
+      background: var(--canvas-soft); border: 1px solid transparent;
+      border-radius: 8px; padding: 14px 16px; color: var(--ink);
+      font-family: var(--font); font-size: 16px; outline: none;
     }}
-    #globalSearch:focus {{ border-color: var(--nsg-blue); }}
-    .reset-btn {{
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      color: var(--text-muted); padding: 0 1rem; border-radius: 10px;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }}
-    .reset-btn:hover {{ color: #fff; border-color: var(--nsg-blue); }}
-    .filter-pills {{ display: flex; flex-wrap: wrap; gap: 0.5rem; }}
+    #globalSearch::placeholder {{ color: var(--body); }}
+    #globalSearch:focus {{ background: var(--canvas-softer); border-color: var(--ink); }}
+    .filter-pills {{ display: flex; flex-wrap: wrap; gap: 8px; }}
     .filter-pill {{
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      color: var(--text-muted); padding: 0.4rem 0.85rem; border-radius: 99px;
-      font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+      background: var(--canvas-soft); color: var(--ink); border: none;
+      padding: 8px 16px; border-radius: 999px; font-family: var(--font);
+      font-size: 14px; font-weight: 500; line-height: 16px; cursor: pointer;
+      transition: background 0.16s, color 0.16s;
     }}
-    .filter-pill:hover {{ color: #fff; border-color: var(--nsg-blue); }}
-    .filter-pill.active {{
-      background: linear-gradient(135deg, rgba(79,142,247,0.22), rgba(124,106,245,0.22));
-      border-color: var(--nsg-blue); color: #e0ecff;
-    }}
+    .filter-pill:hover {{ background: var(--pressed); }}
+    .filter-pill.active {{ background: var(--primary); color: var(--on-primary); }}
 
     /* Q CARDS */
-    .q-list {{ display: flex; flex-direction: column; gap: 1.2rem; }}
+    .q-list {{ display: flex; flex-direction: column; gap: 16px; }}
     .q-card {{
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.45rem 1.6rem;
-      transition: all 0.2s ease;
+      background: var(--canvas-soft); border: 1px solid transparent;
+      border-radius: 16px; padding: 24px;
+      transition: border-color 0.16s ease;
     }}
-    .q-card:hover {{ border-color: rgba(79, 142, 247, 0.5); background: var(--bg-card-hover); }}
-    .q-card.completed {{ border-color: rgba(16, 185, 129, 0.45); opacity: 0.88; }}
+    .q-card:hover {{ border-color: var(--border); }}
+    .q-card.completed {{ opacity: 0.72; }}
     .q-top {{
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      flex-wrap: wrap; margin-bottom: 0.75rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 12px;
     }}
-    .q-badges {{ display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }}
+    .q-badges {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
     .q-num {{
-      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
-      color: #fff; background: linear-gradient(135deg, var(--nsg-blue), var(--nsg-indigo));
-      padding: 0.22rem 0.6rem; border-radius: 6px;
+      font-size: 12px; font-weight: 600; padding: 5px 10px;
+      border-radius: 999px; background: var(--primary); color: var(--on-primary);
     }}
     .q-cat {{
-      font-size: 0.72rem; font-weight: 700; color: var(--nsg-teal);
-      background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.25);
-      padding: 0.2rem 0.6rem; border-radius: 6px;
+      font-size: 12px; font-weight: 500; padding: 5px 12px;
+      border-radius: 999px; background: var(--canvas); color: var(--ink);
     }}
-    .q-words {{
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim);
-    }}
-    .q-actions {{ display: flex; align-items: center; gap: 0.65rem; }}
+    .q-words {{ font-size: 12px; color: var(--body); }}
+    .q-actions {{ display: flex; align-items: center; gap: 10px; }}
     .copy-btn {{
-      background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.3);
-      color: #93c5fd; padding: 0.28rem 0.65rem; border-radius: 7px;
-      font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+      background: var(--canvas); color: var(--ink); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-family: var(--font);
+      font-size: 13px; font-weight: 500; cursor: pointer;
     }}
-    .copy-btn:hover {{ background: rgba(79,142,247,0.24); color: #fff; }}
+    .copy-btn:hover {{ background: var(--pressed); }}
     .check-label {{
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.76rem; color: var(--text-muted); cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; user-select: none;
     }}
-    .q-checkbox {{ accent-color: var(--nsg-emerald); width: 15px; height: 15px; cursor: pointer; }}
-    .q-title {{ font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; color: #f8fafc; }}
+    .q-checkbox {{ accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }}
+    .q-title {{
+      font-size: 22px; font-weight: 700; line-height: 28px;
+      font-feature-settings: "ss01"; margin-bottom: 10px;
+    }}
     .q-prompt {{
-      font-style: italic; color: #cbd5e1; font-size: 0.93rem;
-      background: rgba(6, 9, 15, 0.45); border-left: 3px solid var(--nsg-indigo);
-      padding: 0.7rem 0.95rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem;
+      background: var(--canvas); border-left: 3px solid var(--primary);
+      padding: 12px 16px; border-radius: 0 8px 8px 0;
+      font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 16px;
     }}
-    .q-answer {{ color: #d5deef; font-size: 0.935rem; line-height: 1.75; }}
-    .q-answer p {{ margin-bottom: 0.85rem; }}
+    .q-answer {{ color: var(--body); font-size: 15px; line-height: 24px; }}
+    .q-answer p {{ margin-bottom: 12px; }}
     .q-answer p:last-child {{ margin-bottom: 0; }}
-    .q-answer ul, .q-answer ol {{ margin: 0.4rem 0 0.9rem 1.4rem; }}
-    .q-answer li {{ margin-bottom: 0.35rem; }}
-    .q-answer strong {{ color: #ffffff; font-weight: 700; }}
+    .q-answer ul, .q-answer ol {{ margin: 6px 0 14px 22px; }}
+    .q-answer li {{ margin-bottom: 6px; }}
+    .q-answer strong {{ color: var(--ink); font-weight: 600; }}
     .q-answer code {{
-      font-family: var(--font-mono); font-size: 0.83rem; color: var(--nsg-teal);
-      background: rgba(45,212,191,0.1); padding: 0.1rem 0.35rem; border-radius: 4px;
+      font-family: var(--mono); font-size: 13px; color: var(--ink);
+      background: var(--canvas); padding: 2px 6px; border-radius: 6px;
     }}
 
-    /* TOAST */
+    /* FOOTER */
+    .footer {{
+      background: var(--footer-bg); color: var(--footer-ink);
+      padding: 40px 32px; margin-top: 48px;
+    }}
+    .footer-inner {{
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 13px; color: var(--footer-mute);
+    }}
+    .footer-brand {{ font-size: 18px; font-weight: 700; color: #ffffff; }}
+
     #toast {{
       position: fixed; bottom: 24px; right: 24px; display: none;
-      background: #0f291e; border: 1px solid rgba(16,185,129,0.5); color: #6ee7b7;
-      padding: 0.7rem 1.1rem; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 2000;
+      background: var(--primary); color: var(--on-primary);
+      padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 500;
+      box-shadow: var(--shadow-card); z-index: 2000;
     }}
-    .footer {{
-      text-align: center; color: var(--text-dim); font-size: 0.8rem;
-      margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
-    }}
+
     @keyframes shake {{
       0%, 100% {{ transform: translateX(0); }}
-      20% {{ transform: translateX(-8px); }}
-      40% {{ transform: translateX(8px); }}
-      60% {{ transform: translateX(-5px); }}
-      80% {{ transform: translateX(5px); }}
+      25% {{ transform: translateX(-6px); }}
+      50% {{ transform: translateX(6px); }}
+      75% {{ transform: translateX(-3px); }}
     }}
-    .shake {{ animation: shake 0.4s ease; }}
+    .shake {{ animation: shake 0.35s ease; }}
+
+    @media (max-width: 900px) {{
+      .hero {{ grid-template-columns: 1fr; }}
+      .app-header {{ padding: 14px 16px; }}
+      .container {{ padding: 20px 16px; }}
+    }}
   </style>
 </head>
 <body>
-  <!-- PASSCODE LOCK -->
   <div id="lockScreen">
     <div class="lock-box" id="lockBox">
-      <div class="lock-logo-mark">
-        <span class="lock-txt-1">NSG</span>
-        <span class="lock-txt-2">LDP</span>
-        <span class="lock-badge-pill">PREP</span>
+      <div class="lock-brand">
+        <span class="lock-brand-name">PrepSuite</span>
+        <span class="lock-brand-pill">NSG LDP</span>
       </div>
-      <h2>Protected Interview Prep Suite</h2>
-      <p>Tailored exclusively for <strong>Keerthi Musunuru</strong><br>Business Operations Analyst — Leadership Development Program · Noor Staffing Group</p>
+      <h2>Protected guide</h2>
+      <p>Enter the access key for <strong>Keerthi Musunuru</strong> to unlock the Noor Staffing Group Business Operations Analyst LDP suite.</p>
       <form onsubmit="unlockApp(event)">
         <div class="input-group">
-          <input type="password" id="passInput" placeholder="Enter passcode" autocomplete="off" autofocus>
+          <input type="password" id="passInput" placeholder="Access key" autocomplete="off" autofocus>
         </div>
-        <button type="submit" class="unlock-btn">Unlock Preparation Guide</button>
-        <div class="lock-error" id="lockError">Incorrect passcode. Please try again.</div>
+        <button type="submit" class="btn-pill btn-primary">Continue</button>
+        <div class="lock-error" id="lockError">Incorrect access key. Please try again.</div>
       </form>
     </div>
   </div>
 
-  <!-- MAIN APP -->
   <div id="appContent">
-    <div class="top-progress-wrap"><div id="topProgress"></div></div>
+    <div class="progress-track"><div id="topProgress"></div></div>
 
     <header class="app-header">
       <div class="header-inner">
         <div class="brand">
-          <div class="brand-icon">KM</div>
+          <div class="brand-mark">KM</div>
           <div>
             <div class="brand-title">Keerthi Musunuru · NSG BusOps LDP</div>
-            <div class="brand-sub">Noor Staffing Group · NYC Onsite HQ · PrepSuite</div>
+            <div class="brand-sub">Noor Staffing Group · New York City</div>
           </div>
         </div>
-        <div class="header-right">
-          <span class="pill-stat" id="readCounter">0 / {len(questions_data)} Reviewed</span>
-          <button class="lock-now-btn" onclick="lockApp()">Lock Guide</button>
+        <div class="header-actions">
+          <span class="stat-pill" id="readCounter">0 / {len(questions_data)} reviewed</span>
+          <button class="btn-pill btn-subtle" id="themeBtn" onclick="toggleTheme()">Dark</button>
+          <button class="btn-pill btn-subtle" onclick="lockApp()">Lock guide</button>
         </div>
       </div>
     </header>
 
     <main class="container">
       <section class="hero">
-        <div class="hero-tag">Noor Staffing Group · Business Operations Analyst LDP</div>
-        <h1>M&amp;A, Finance, Controls &amp; Operations<br>Interview Defense Dossier</h1>
-        <p>20 first-person interview answers ({total_words:,}+ words total) mapped directly from <strong>Keerthi Musunuru's</strong> verified experience at <strong>JPMorgan Chase &amp; Co.</strong>, <strong>KPMG India</strong>, and <strong>UConn School of Business</strong> to every pillar of NSG's Business Operations Analyst Leadership Development Program.</p>
-        <div class="metrics-grid">
-          <div class="metric-card"><div class="metric-val">3 Days → 4 Hrs</div><div class="metric-lbl">Reconciliation across 8 source systems (JPMC)</div></div>
-          <div class="metric-card"><div class="metric-val">240 Hrs / Qtr</div><div class="metric-lbl">Saved via Python/VBA automation (KPMG)</div></div>
-          <div class="metric-card"><div class="metric-val">85 → 14 / Qtr</div><div class="metric-lbl">Data discrepancies cut via quality rules (JPMC)</div></div>
-          <div class="metric-card"><div class="metric-val">14 → 2 / 1,000</div><div class="metric-lbl">Transaction error rate reduction (KPMG)</div></div>
-          <div class="metric-card"><div class="metric-val">0.94 ROC-AUC</div><div class="metric-lbl">Fraud model, 3× fewer false positives (UConn)</div></div>
+        <div>
+          <div class="eyebrow">Noor Staffing Group · Leadership Development Program</div>
+          <h1>Business operations interview dossier</h1>
+          <p>20 first-person interview answers ({total_words:,}+ words total) connecting <strong>Keerthi Musunuru’s</strong> verified work at <strong>JPMorgan Chase &amp; Co.</strong>, <strong>KPMG India</strong>, and <strong>UConn School of Business</strong> directly to every JD pillar.</p>
+        </div>
+        <div class="metrics-card">
+          <div><div class="metric-val">3d → 4h</div><div class="metric-lbl">Reconciliation (8 systems, JPMC)</div></div>
+          <div><div class="metric-val">240 hrs/qtr</div><div class="metric-lbl">Python/VBA saved (KPMG)</div></div>
+          <div><div class="metric-val">85 → 14</div><div class="metric-lbl">Quarterly discrepancies (JPMC)</div></div>
+          <div><div class="metric-val">14 → 2 / 1K</div><div class="metric-lbl">Transaction errors (KPMG)</div></div>
+          <div><div class="metric-val">0.94 AUC</div><div class="metric-lbl">Fraud model, 3× less FP (UConn)</div></div>
+          <div><div class="metric-val">60+ BPMN</div><div class="metric-lbl">Processes mapped (SAP ERP)</div></div>
         </div>
       </section>
 
@@ -612,28 +581,48 @@ def generate_html():
 
       <section class="controls">
         <div class="search-row">
-          <input type="text" id="globalSearch" placeholder="Search questions, metrics, tools (e.g. DSO, M&A, BPMN, payroll, 85 to 14, Power BI)..." oninput="handleSearch()">
-          <button class="reset-btn" onclick="resetFilters()">Reset</button>
+          <input type="text" id="globalSearch" placeholder="Search questions, metrics, tools (e.g. DSO, M&A, BPMN, payroll, Power BI)..." oninput="handleSearch()">
+          <button class="btn-pill btn-subtle" onclick="resetFilters()">Reset</button>
         </div>
         <div class="filter-pills" id="categoryPills"></div>
       </section>
 
       <section class="q-list" id="qList"></section>
-
-      <footer class="footer">
-        PrepSuite · Noor Staffing Group Business Operations Analyst (LDP) Preparation Guide · Keerthi Musunuru
-      </footer>
     </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">PrepSuite</div>
+          <div>Noor Staffing Group · Business Operations Analyst (LDP)</div>
+        </div>
+        <div>Private candidate preparation · Keerthi Musunuru</div>
+      </div>
+    </footer>
   </div>
 
-  <div id="toast">✓ Answer copied to clipboard!</div>
+  <div id="toast">Copied to clipboard</div>
 
   <script>
     const PASSCODE = "Keerthi";
     const AUTH_KEY = "km_nsg_auth";
     const PROG_KEY = "km_nsg_progress";
+    const THEME_KEY = "km_nsg_theme";
     const itemsData = {items_json_str};
     const categories = {categories_json_str};
+
+    function applyTheme(mode) {{
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = isDark ? "Light" : "Dark";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }}
+
+    function toggleTheme() {{
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+    }}
 
     function escapeHtml(str) {{
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -656,10 +645,10 @@ def generate_html():
         }} else if (isNum && lines.length > 0 && /^\\s*\\d+\\.\\s+/.test(lines[0])) {{
           out += "<ol>" + lines.filter(l => l.trim()).map(l => "<li>" + l.replace(/^\\s*\\d+\\.\\s+/, "") + "</li>").join("") + "</ol>";
         }} else {{
-          const mixedBulletIdx = lines.findIndex(l => /^\\s*[-\\d]+[.)]?\\s+/.test(l) && (/^\\s*-\\s+/.test(l) || /^\\s*\\d+\\.\\s+/.test(l)));
-          if (mixedBulletIdx > 0) {{
-            out += "<p>" + lines.slice(0, mixedBulletIdx).join("<br>") + "</p>";
-            const rest = lines.slice(mixedBulletIdx);
+          const mixedIdx = lines.findIndex(l => /^\\s*(-|\\d+\\.)\\s+/.test(l));
+          if (mixedIdx > 0) {{
+            out += "<p>" + lines.slice(0, mixedIdx).join("<br>") + "</p>";
+            const rest = lines.slice(mixedIdx);
             const tag = /^\\s*\\d+\\./.test(rest[0]) ? "ol" : "ul";
             out += `<${{tag}}>` + rest.filter(l => l.trim()).map(l => "<li>" + l.replace(/^\\s*(-|\\d+\\.)\\s+/, "") + "</li>").join("") + `</${{tag}}>`;
           }} else {{
@@ -675,9 +664,7 @@ def generate_html():
       catch {{ return []; }}
     }}
 
-    function saveProgress(arr) {{
-      localStorage.setItem(PROG_KEY, JSON.stringify(arr));
-    }}
+    function saveProgress(arr) {{ localStorage.setItem(PROG_KEY, JSON.stringify(arr)); }}
 
     function renderPills() {{
       const wrap = document.getElementById("categoryPills");
@@ -705,7 +692,7 @@ def generate_html():
                 <span class="q-words">${{item.words}} words</span>
               </div>
               <div class="q-actions">
-                <button class="copy-btn" onclick="copyAnswer(${{item.num}}, this)">Copy Answer</button>
+                <button class="copy-btn" onclick="copyAnswer(${{item.num}}, this)">Copy</button>
                 <label class="check-label">
                   <input type="checkbox" class="q-checkbox" ${{checked ? 'checked' : ''}} onchange="toggleComplete(${{item.num}})">
                   Reviewed
@@ -725,13 +712,8 @@ def generate_html():
       const card = document.getElementById(`card-${{num}}`);
       const cb = card.querySelector(".q-checkbox");
       const done = new Set(loadProgress());
-      if (cb.checked) {{
-        done.add(num);
-        card.classList.add("completed");
-      }} else {{
-        done.delete(num);
-        card.classList.remove("completed");
-      }}
+      if (cb.checked) {{ done.add(num); card.classList.add("completed"); }}
+      else {{ done.delete(num); card.classList.remove("completed"); }}
       saveProgress([...done]);
       updateProgress();
     }}
@@ -739,72 +721,52 @@ def generate_html():
     function updateProgress() {{
       const total = itemsData.length;
       const checked = document.querySelectorAll(".q-checkbox:checked").length;
-      const pct = total > 0 ? (checked / total) * 100 : 0;
-      document.getElementById("topProgress").style.width = pct + "%";
-      document.getElementById("readCounter").innerText = `${{checked}} / ${{total}} Reviewed`;
+      document.getElementById("topProgress").style.width = (total > 0 ? (checked / total) * 100 : 0) + "%";
+      document.getElementById("readCounter").innerText = `${{checked}} / ${{total}} reviewed`;
     }}
 
     let activeCategory = 'all';
-
     function filterCategory(cat, btnEl) {{
       activeCategory = cat;
       document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       applyFilterAndSearch();
     }}
-
     function handleSearch() {{ applyFilterAndSearch(); }}
-
     function applyFilterAndSearch() {{
-      const query = document.getElementById("globalSearch").value.toLowerCase().trim();
+      const q = document.getElementById("globalSearch").value.toLowerCase().trim();
       document.querySelectorAll(".q-card").forEach(card => {{
-        const cardCat = card.getAttribute("data-cat");
-        const cardSearch = card.getAttribute("data-search");
-        const matchesCat = (activeCategory === 'all' || cardCat === activeCategory);
-        const matchesQuery = (!query || cardSearch.includes(query));
-        card.style.display = (matchesCat && matchesQuery) ? "block" : "none";
+        const okCat = (activeCategory === 'all' || card.getAttribute("data-cat") === activeCategory);
+        const okQ = (!q || card.getAttribute("data-search").includes(q));
+        card.style.display = (okCat && okQ) ? "block" : "none";
       }});
     }}
-
     function resetFilters() {{
       document.getElementById("globalSearch").value = "";
       filterCategory('all', document.querySelector(".filter-pill"));
     }}
-
     function copyAnswer(num, btn) {{
       const item = itemsData.find(i => i.num === num);
       if (!item) return;
-      const text = `Q${{item.num}}: ${{item.title}}\\nQuestion: "${{item.question}}"\\n\\nAnswer (Keerthi Musunuru - First-Person POV):\\n${{item.answer}}`;
-      navigator.clipboard.writeText(text).then(() => showToast(btn));
+      const text = `Q${{item.num}}: ${{item.title}}\\nQuestion: "${{item.question}}"\\n\\n${{item.answer}}`;
+      navigator.clipboard.writeText(text).then(() => {{
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        if (btn) {{ const o = btn.innerText; btn.innerText = "Copied"; setTimeout(() => btn.innerText = o, 1600); }}
+        setTimeout(() => toast.style.display = "none", 2000);
+      }});
     }}
-
-    function showToast(btn) {{
-      const toast = document.getElementById("toast");
-      toast.style.display = "block";
-      if (btn) {{
-        const orig = btn.innerText;
-        btn.innerText = "✓ Copied!";
-        setTimeout(() => btn.innerText = orig, 1800);
-      }}
-      setTimeout(() => toast.style.display = "none", 2200);
-    }}
-
     function unlockApp(e) {{
       if (e) e.preventDefault();
-      const val = document.getElementById("passInput").value.trim();
-      if (val === PASSCODE) {{
+      if (document.getElementById("passInput").value.trim() === PASSCODE) {{
         localStorage.setItem(AUTH_KEY, "true");
         revealContent();
       }} else {{
-        const err = document.getElementById("lockError");
+        document.getElementById("lockError").style.display = "block";
         const box = document.getElementById("lockBox");
-        err.style.display = "block";
-        box.classList.remove("shake");
-        void box.offsetWidth;
-        box.classList.add("shake");
+        box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
       }}
     }}
-
     function lockApp() {{
       localStorage.removeItem(AUTH_KEY);
       document.getElementById("appContent").style.display = "none";
@@ -812,27 +774,22 @@ def generate_html():
       document.getElementById("passInput").value = "";
       document.getElementById("lockError").style.display = "none";
     }}
-
     function revealContent() {{
       document.getElementById("lockScreen").style.display = "none";
-      const app = document.getElementById("appContent");
-      app.style.display = "block";
-      requestAnimationFrame(() => app.style.opacity = "1");
+      document.getElementById("appContent").style.display = "block";
     }}
 
     window.addEventListener("DOMContentLoaded", () => {{
+      applyTheme(localStorage.getItem(THEME_KEY) || "light");
       renderPills();
       renderCards();
-      if (localStorage.getItem(AUTH_KEY) === "true") {{
-        revealContent();
-      }}
+      if (localStorage.getItem(AUTH_KEY) === "true") revealContent();
     }});
   </script>
 </body>
 </html>
 """
     return html
-
 
 def main():
     print("Validating word counts (target >= 300 words per answer)...")

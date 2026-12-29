@@ -1,23 +1,40 @@
 ---
 title: PrepSuite — Interview Portal
-description: Premium AI-structured interview preparation. One guide, engineered for outcomes.
+description: Structured interview preparation guides in a crisp black-and-white workspace.
 ---
 
 <HeroSection />
 
-<div style={{
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-  gap: '1.25rem',
-  marginTop: '0.5rem',
-  paddingBottom: '3rem',
-}}>
+<section id="active-guide" className="ub-section">
+  <h2 className="ub-section-title">Active preparation guide</h2>
   <PrepCard
     name="Keerthi Musunuru"
-    role="Business Operations Analyst — LDP"
-    company="Noor Staffing Group (NSG · NYC)"
+    role="Business Operations Analyst — Leadership Development Program"
+    company="Noor Staffing Group (NSG) · New York City"
     tags={["M&A Due Diligence", "P&L & Finance", "AR/AP & Cash Flow", "Audit & SOX", "Multi-State Payroll", "Power BI / SQL"]}
     href="/docs/keerthi-musunuru-nsg-prep"
     locked={true}
+    featured={true}
   />
-</div>
+</section>
+
+<section className="ub-section">
+  <h2 className="ub-section-title">Built for clarity under pressure</h2>
+  <div className="ub-info-grid">
+    <div className="ub-info-card">
+      <div className="ub-info-num">01</div>
+      <div className="ub-info-title">JD-mapped answers</div>
+      <p className="ub-info-desc">Every question links verified resume impact directly to the hiring team’s real responsibilities.</p>
+    </div>
+    <div className="ub-info-card">
+      <div className="ub-info-num">02</div>
+      <div className="ub-info-title">First-person scripts</div>
+      <p className="ub-info-desc">300+ word narrative responses written to speak naturally in executive and technical rounds.</p>
+    </div>
+    <div className="ub-info-card">
+      <div className="ub-info-num">03</div>
+      <div className="ub-info-title">Protected &amp; distraction-free</div>
+      <p className="ub-info-desc">Clean light and dark modes, fast search, structured TOC, and private candidate access.</p>
+    </div>
+  </div>
+</section>

@@ -133,11 +133,11 @@ export function PasswordGate({ password = 'Access', candidateName, name, childre
         setUnlocked(true)
         setError('')
         if (typeof window !== 'undefined') sessionStorage.setItem(storageKey, 'true')
-      }, 480)
+      }, 420)
     } else {
-      setError('Incorrect password. Please try again.')
+      setError('Incorrect access key. Please try again.')
       setShaking(true)
-      timerRef.current = setTimeout(() => setShaking(false), 500)
+      timerRef.current = setTimeout(() => setShaking(false), 420)
     }
   }
 
@@ -151,8 +151,8 @@ export function PasswordGate({ password = 'Access', candidateName, name, childre
 
   if (!mounted) {
     return (
-      <div className="ps-gate-loading">
-        <div className="ps-gate-spinner" aria-hidden="true" />
+      <div className="ub-gate-loading">
+        <div className="ub-gate-spinner" aria-hidden="true" />
         Loading preparation guide...
       </div>
     )
@@ -160,45 +160,36 @@ export function PasswordGate({ password = 'Access', candidateName, name, childre
 
   if (!unlocked) {
     return (
-      <div className="ps-gate-wrap">
-        <div className={`ps-gate-card${unlocking ? ' unlocking' : ''}`}>
-          <div className="ps-gate-topline" aria-hidden="true" />
-
-          <div className="ps-gate-icon-wrap" aria-hidden="true">
-            <div className="ps-gate-icon-ring" />
-            <div className="ps-gate-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="11" width="18" height="11" rx="2.5" stroke="var(--accent-blue)" strokeWidth="1.6" />
-                <path d="M7 11V7a5 5 0 0110 0v4" stroke="var(--accent-violet)" strokeWidth="1.6" strokeLinecap="round" />
-                <circle cx="12" cy="16" r="1.5" fill="var(--accent-blue)" />
-                <line x1="12" y1="17.5" x2="12" y2="19.5" stroke="var(--accent-blue)" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-            </div>
+      <div className="ub-gate-wrap">
+        <div className={`ub-gate-card${unlocking ? ' unlocking' : ''}`}>
+          <div className="ub-gate-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </div>
 
-          <h2 className="ps-gate-title">Protected Guide</h2>
-          <p className="ps-gate-desc">
-            This material for <strong>{resolvedName}</strong> is password-protected.
-            Enter your access key to continue.
+          <h2 className="ub-gate-title">Protected guide</h2>
+          <p className="ub-gate-desc">
+            Enter the access key for <strong>{resolvedName}</strong> to unlock this preparation suite.
           </p>
 
-          <form onSubmit={handleUnlock} className="ps-gate-form">
-            <div className={`ps-gate-input-wrap${shaking ? ' shaking' : ''}`}>
+          <form onSubmit={handleUnlock} className="ub-gate-form">
+            <div className={`ub-gate-input-wrap${shaking ? ' shaking' : ''}`}>
               <input
-                className={`ps-gate-input${error ? ' error' : ''}`}
+                className={`ub-gate-input${error ? ' error' : ''}`}
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Enter access password..."
+                placeholder="Access key"
                 value={inputVal}
                 onChange={(e) => {
                   setInputVal(e.target.value)
                   if (error) setError('')
                 }}
                 autoFocus
-                style={{ letterSpacing: showPassword ? 'normal' : '0.08em' }}
               />
               <button
                 type="button"
-                className="ps-gate-toggle"
+                className="ub-gate-toggle"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -207,40 +198,18 @@ export function PasswordGate({ password = 'Access', candidateName, name, childre
             </div>
 
             {error && (
-              <div className="ps-gate-error" role="alert">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6" />
-                  <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  <circle cx="12" cy="16" r="1" fill="currentColor" />
-                </svg>
+              <div className="ub-gate-error" role="alert">
                 {error}
               </div>
             )}
 
-            <button className="ps-gate-submit" type="submit">
-              {unlocking ? (
-                <>
-                  <span className="ps-gate-spinner" style={{ width: 15, height: 15, margin: 0, borderColor: 'rgba(255,255,255,0.35)', borderTopColor: '#fff' }} />
-                  Unlocking...
-                </>
-              ) : (
-                <>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2Z" fill="white" fillOpacity="0.88" />
-                    <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  Unlock Preparation Guide
-                </>
-              )}
+            <button className="ub-btn ub-btn-primary ub-btn-full" type="submit">
+              {unlocking ? 'Unlocking...' : 'Continue'}
             </button>
           </form>
 
-          <div className="ps-gate-foot">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            Protected candidate preparation suite · PrepSuite
+          <div className="ub-gate-foot">
+            Private candidate preparation · PrepSuite
           </div>
         </div>
       </div>
@@ -248,14 +217,14 @@ export function PasswordGate({ password = 'Access', candidateName, name, childre
   }
 
   return (
-    <div className="ps-unlocked">
-      <div className="ps-gate-lockbar">
-        <button type="button" onClick={handleLock} className="ps-gate-lockbtn">
+    <div className="ub-unlocked">
+      <div className="ub-gate-lockbar">
+        <button type="button" onClick={handleLock} className="ub-gate-lockbtn">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
-          Lock Guide
+          Lock guide
         </button>
       </div>
       {children}
