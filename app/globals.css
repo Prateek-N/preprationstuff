@@ -1,5 +1,11 @@
 /* ─── Design Tokens: Light Theme (default) ───────────────────── */
 :root {
+  color-scheme: light;
+  --nextra-bg:          248, 250, 252;
+  --nextra-primary-hue: 221deg;
+  --nextra-primary-saturation: 83%;
+  --nextra-primary-lightness: 53%;
+
   --bg-primary:         #f8fafc;
   --bg-surface:         #ffffff;
   --bg-elevated:        #f1f5f9;
@@ -60,6 +66,12 @@
 
 /* ─── Design Tokens: Dark Theme ──────────────────────────────── */
 html.dark {
+  color-scheme: dark;
+  --nextra-bg:          9, 12, 18;
+  --nextra-primary-hue: 217deg;
+  --nextra-primary-saturation: 91%;
+  --nextra-primary-lightness: 60%;
+
   --bg-primary:         #090c12;
   --bg-surface:         #0f1420;
   --bg-elevated:        #161e2e;
@@ -133,13 +145,23 @@ body {
 }
 
 /* ─── Scrollbar & Selection ──────────────────────────────────── */
-::-webkit-scrollbar { width: 7px; height: 7px; }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+.nextra-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+.nextra-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.nextra-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 99px;
+}
 
 ::selection {
   background: rgba(59, 130, 246, 0.28);
@@ -173,15 +195,30 @@ aside.nextra-sidebar,
 
 .nextra-sidebar a[aria-current="page"],
 .nextra-sidebar li.active > a {
-  background: var(--active-link-bg);
-  color: var(--active-link-text);
+  background: var(--active-link-bg) !important;
+  color: var(--active-link-text) !important;
   font-weight: 600;
   border-left: 2px solid var(--accent-blue);
   border-radius: 0 6px 6px 0;
 }
 
-.nextra-toc {
+.nextra-sidebar-footer button,
+.nextra-sidebar-footer select {
+  color: var(--text-secondary);
+}
+
+/* Right-side TOC */
+nav.nextra-toc,
+[aria-label="Table of Contents"] {
   border-left: 1px solid var(--border-subtle);
+}
+
+nav.nextra-toc a {
+  color: var(--text-muted);
+}
+
+nav.nextra-toc a:hover {
+  color: var(--text-primary);
 }
 
 footer.ps-nextra-footer {
@@ -278,6 +315,13 @@ article pre {
   font-size: 0.87rem;
   overflow-x: auto;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+article pre code {
+  color: #e2e8f0;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 article code:not(pre code) {

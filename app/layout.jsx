@@ -44,7 +44,7 @@ export default async function RootLayout({ children }) {
           darkMode={true}
           nextThemes={{
             attribute: 'class',
-            defaultTheme: 'dark',
+            defaultTheme: 'light',
             disableTransitionOnChange: false
           }}
           sidebar={{ autoCollapse: true, toggleButton: true }}
