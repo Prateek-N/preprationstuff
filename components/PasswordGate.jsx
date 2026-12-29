@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 
 const SLUG_TO_CANDIDATE = {
+  'keerthi-musunuru-nsg-prep': 'Keerthi Musunuru',
   'mohammed-ibrahim-amazon-dc-prep': 'Mohammed Ibrahim',
   'fikerete-schwab-dba-prep': 'Fikerete Semma',
   'venkata-fde-health-prep': 'Venkata Sai Varun Munagavalasa',
